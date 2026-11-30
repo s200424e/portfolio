@@ -1,0 +1,17 @@
+/* Gerado por scripts/preparar_aluno.py a partir do css/tema.css. Não edite à mão: rode o script de novo. */
+:root {
+  --ceu: #4DB3FF;
+  --ceu-claro: #D6EEFF;
+  --marinho: #0A2540;
+  --marinho-2: #12304F;
+  --sol: #FFD23F;
+  --laranja: #FF7A1A;
+  --grad: linear-gradient(100deg, #FF7A1A 0%, #FFA41F 55%, #FFC629 100%);
+  --areia: #FFF4DF;
+  --areia-2: #F5E2BE;
+  --titulo: "Anton", Impact, sans-serif;
+  --texto: "Manrope", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+}
+:root { --amarelo: #4DB3FF; --amarelo-claro: #D6EEFF; --preto: #0A2540; --preto-2: #12304F; --tinta: #0A2540; --laranja: #FFD23F; --laranja-forte: #FFD23F; --vermelho: #FF7A1A; --areia: #FFF4DF; } /* nomes do modelo 2 traduzidos */
+:root { --escala-titulo: .62; --peso-titulo: 800; } /* fonte de título mais larga que a Six Caps */

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR" data-base="./">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio · Sites e landing pages</title>
+<meta name="description" content="Escolha o modelo de site ou landing page que mais combina com o seu negócio.">
+<meta name="theme-color" content="#12110f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12110f; --bg2:#1a1916; --card:#1d1c19; --line:#2e2c27;
+    --ink:#f2ede3; --mute:#a39d90; --dim:#6f6a5f;
+    --acc:#d8ff5c; --acc-ink:#161a05; --heart:#ff6b5c;
+    --r:18px;
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+  /* topo */
+  .top{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand small{display:block;font-weight:500;color:var(--mute);font-size:13px;letter-spacing:0}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none}
+  .pill b{background:var(--acc);color:var(--acc-ink);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+
+  .hero{padding-top:56px;padding-bottom:40px}
+  .hero h1{font:400 clamp(40px,6.4vw,92px)/.98 var(--serif);letter-spacing:-.02em;margin:0;max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--acc)}
+  .hero p{color:var(--mute);font-size:18px;max-width:56ch;margin:22px 0 0}
+  .stats{display:flex;gap:36px;margin-top:34px;flex-wrap:wrap}
+  .stats div{font-size:14px;color:var(--mute)}
+  .stats strong{display:block;font:600 34px/1 var(--serif);color:var(--ink);margin-bottom:6px}
+
+  /* filtros */
+  .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;gap:16px;align-items:center;padding-top:14px;padding-bottom:14px}
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--mute)}
+  .chip span{color:var(--dim);font-weight:500;margin-left:4px}
+  .chip:hover{color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chip[aria-pressed="true"] span{color:#6f6a5f}
+  .search{flex:0 0 240px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:9px 16px;color:var(--ink);font:14px var(--sans)}
+  .search:focus{outline:2px solid var(--acc);outline-offset:1px}
+
+  /* seções */
+  section.cat{padding:52px 0 8px}
+  .cat-h{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+  .cat-h h2{font:400 34px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
+  .cat-h span{color:var(--dim);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:26px}
+
+  /* cartão */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:#46433b}
+  .shot{position:relative;aspect-ratio:16/10.4;background:#0c0b0a;cursor:zoom-in;overflow:hidden;border:0;padding:0;display:block;width:100%}
+  .shot .bro{position:absolute;inset:14px 14px 0 14px;border-radius:10px 10px 0 0;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff14}
+  .shot .bro::before{content:"";position:absolute;top:0;left:0;right:0;height:20px;background:#26241f;z-index:1;
+    background-image:radial-gradient(circle at 12px 10px,#ff5f57 3.5px,transparent 4px),radial-gradient(circle at 24px 10px,#febc2e 3.5px,transparent 4px),radial-gradient(circle at 36px 10px,#28c840 3.5px,transparent 4px)}
+  .shot .bro img{position:absolute;top:20px;left:0;width:100%;height:auto;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .shot .bro img{transform:translateY(-3%) scale(1.02)}
+  .shot .phone{position:absolute;right:18px;bottom:-30px;width:23%;aspect-ratio:390/844;border-radius:16px;overflow:hidden;background:#000;
+    box-shadow:0 0 0 3px #0c0b0a,0 0 0 4px #ffffff22,0 18px 40px #000a;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .shot .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .card:hover .shot .phone{transform:translateY(-18px)}
+  .tag{position:absolute;left:24px;top:30px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#000c;backdrop-filter:blur(6px);color:var(--ink);padding:5px 9px;border-radius:6px}
+  .tag.Modelo{background:var(--acc);color:var(--acc-ink)}
+
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body h3{font:600 22px/1.2 var(--serif);margin:0}
+  .who{color:var(--mute);font-size:14px;margin-top:-6px}
+  .body p{margin:0;color:#cfc8ba;font-size:15px}
+  .feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .feats li{list-style:none;font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+  .feats{padding:0;margin-bottom:0}
+  .acts{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:transparent}
+  .btn:hover{border-color:#5a564c}
+  .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1}
+  .btn.main:hover{background:#fff}
+  .fav{width:46px;padding:0}
+  .fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+  .fav[aria-pressed="true"]{color:var(--heart);border-color:#ff6b5c66;background:#ff6b5c14}
+  .fav[aria-pressed="true"] svg{fill:currentColor;transform:scale(1.1)}
+  .card.is-fav{border-color:#ff6b5c88}
+
+  .empty{padding:80px 0;text-align:center;color:var(--mute);display:none}
+
+  footer{padding:80px 0 120px;color:var(--dim);font-size:14px;text-align:center}
+
+  /* bandeja de escolhidos */
+  .tray{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:30;display:flex;align-items:center;gap:14px;
+    background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 10px 10px 20px;box-shadow:0 20px 60px #000b;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+  .tray.on{transform:translate(-50%,0)}
+  .tray .txt{font-weight:700;font-size:15px;white-space:nowrap}
+  .tray .txt small{display:block;font-weight:500;color:#6f6a5f;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+  .tray .btn{border-color:#0002}
+  .tray .send{background:#1fa855;color:#fff;border-color:#1fa855}
+  .tray .clear{color:#6f6a5f}
+
+  /* prévia */
+  .pv{position:fixed;inset:0;z-index:50;background:#0b0a09f2;display:none;flex-direction:column}
+  .pv.on{display:flex}
+  .pv-top{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .pv-top h4{margin:0;font:600 18px var(--serif);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv-top h4 small{font:500 13px var(--sans);color:var(--mute);margin-left:8px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px}
+  .seg button{border:0;background:transparent;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--mute)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .pv-stage{flex:1;display:grid;place-items:center;padding:18px;overflow:auto}
+  .pv-frame{width:100%;height:100%;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #ffffff1a;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .pv.mobile .pv-frame{width:390px;height:min(844px,100%);border-radius:30px;box-shadow:0 0 0 10px #000,0 0 0 11px #ffffff26}
+  .x{width:42px;height:42px;padding:0;font-size:22px;line-height:1}
+
+  @media (max-width:760px){
+    .wrap{padding:0 16px}
+    .grid{grid-template-columns:1fr}
+    .bar .wrap{flex-direction:column;align-items:stretch;gap:10px}
+    .search{flex:auto}
+    .hero{padding-top:28px;padding-bottom:28px}
+    .stats{gap:22px}
+    .tray .btn{white-space:nowrap;padding:11px 12px}
+    .seg{display:none}
+    .pv-top .btn.hide-sm{display:none}
+    .tray{padding-left:14px;gap:8px}
+    .tray .txt small{max-width:120px}
+    .tray .copy{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand" id="brand"></div>
+  <a class="pill" href="#" id="favPill" title="Ver os modelos que você escolheu">Meus escolhidos <b id="favCount">0</b></a>
+</header>
+
+<div class="wrap hero">
+  <h1 id="chamada"></h1>
+  <p>Navegue pelos modelos, abra cada um ao vivo no computador ou no celular e marque com <span style="color:var(--heart)">♥</span> os que mais combinam com o seu negócio. No fim, é só me mandar a sua escolha.</p>
+  <div class="stats" id="stats"></div>
+</div>
+
+<nav class="bar" aria-label="Filtros">
+  <div class="wrap">
+    <div class="chips" id="chips" role="toolbar"></div>
+    <input class="search" id="q" type="search" placeholder="Buscar: Pix, agenda, estoque…" aria-label="Buscar projeto">
+  </div>
+</nav>
+
+<main class="wrap" id="lista"></main>
+<div class="wrap empty" id="empty">Nada encontrado. Tente outra palavra.</div>
+
+<footer class="wrap" id="rodape"></footer>
+
+<div class="tray" id="tray" role="region" aria-label="Modelos escolhidos">
+  <div class="txt"><span id="trayN"></span><small id="trayList"></small></div>
+  <button class="btn clear" id="clear">Limpar</button>
+  <button class="btn copy" id="copy">Copiar lista</button>
+  <button class="btn send" id="send">Enviar minha escolha</button>
+</div>
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvT">
+  <div class="pv-top">
+    <h4 id="pvT"></h4>
+    <div class="seg" role="group" aria-label="Tamanho da tela">
+      <button data-d="desk" aria-pressed="true">Computador</button>
+      <button data-d="mob" aria-pressed="false">Celular</button>
+    </div>
+    <button class="btn fav" id="pvFav" aria-pressed="false" title="Quero este"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 4.8 6.5 4.8c2.1 0 3.5 1.3 4.5 2.7 1-1.4 2.4-2.7 4.5-2.7 3.5 0 5.3 3.5 3.7 6.6C19 15.6 12 20 12 20z"/></svg></button>
+    <a class="btn hide-sm" id="pvOpen" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
+    <button class="btn x" id="pvX" aria-label="Fechar">×</button>
+  </div>
+  <div class="pv-stage"><iframe class="pv-frame" id="pvF" title="Prévia do site" loading="lazy"></iframe></div>
+</div>
+
+<script src="projetos.js"></script>
+<script>
+(() => {
+  const C = window.PORTFOLIO, P = window.PROJETOS.filter(p => !p.oculto);
+  const $ = s => document.querySelector(s);
+  const KEY = 'portfolio-escolhidos';
+  let fav = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter(id => P.some(p => p.pasta === id)));
+  let cat = 'todos', q = '', onlyFav = false;
+  const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 4.8 6.5 4.8c2.1 0 3.5 1.3 4.5 2.7 1-1.4 2.4-2.7 4.5-2.7 3.5 0 5.3 3.5 3.7 6.6C19 15.6 12 20 12 20z"/></svg>';
+  // No computador os sites ficam ao lado da pasta portfolio (../); na versão publicada, ao lado da página (./)
+  const BASE = document.documentElement.dataset.base || '../';
+  const url = p => `${BASE}${p.pasta}/index.html`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // topo
+  $('#brand').innerHTML = `${esc(C.nome)}<small>Portfólio</small>`;
+  const words = C.chamada.split(' ');
+  $('#chamada').innerHTML = esc(words.slice(0, -2).join(' ')) + ' <em>' + esc(words.slice(-2).join(' ')) + '</em>';
+  const cats = C.categorias.filter(c => P.some(p => p.categoria === c.id));
+  $('#stats').innerHTML = `
+    <div><strong>${P.length}</strong>projetos</div>
+    <div><strong>${cats.length}</strong>segmentos</div>
+    <div><strong>${P.filter(p => p.tipo === 'Modelo').length}</strong>modelos prontos para adaptar</div>`;
+  $('#rodape').textContent = `${C.nome} · ${new Date().getFullYear()}`;
+
+  // filtros
+  $('#chips').innerHTML = [{id:'todos',nome:'Todos',n:P.length}, ...cats.map(c => ({...c, n:P.filter(p => p.categoria === c.id).length}))]
+    .map(c => `<button class="chip" data-c="${c.id}" aria-pressed="${c.id === 'todos'}">${esc(c.nome)}<span>${c.n}</span></button>`).join('');
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    cat = b.dataset.c; onlyFav = false;
+    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  $('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+  // lista
+  function card(p){
+    return `<article class="card${fav.has(p.pasta) ? ' is-fav' : ''}" data-id="${p.pasta}">
+      <button class="shot" data-pv="${p.pasta}" aria-label="Prévia de ${esc(p.nome)}">
+        <span class="tag ${p.tipo}">${esc(p.tipo)}</span>
+        <span class="bro"><img src="capas/${p.pasta}.jpg" alt="" loading="lazy"></span>
+        <span class="phone"><img src="capas/${p.pasta}-m.jpg" alt="" loading="lazy"></span>
+      </button>
+      <div class="body">
+        <h3>${esc(p.nome)}</h3>
+        <div class="who">${esc(p.cliente)}</div>
+        <p>${esc(p.resumo)}</p>
+        <ul class="feats">${(p.destaques||[]).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+        <div class="acts">
+          <button class="btn main" data-pv="${p.pasta}">Ver prévia</button>
+          <a class="btn" href="${url(p)}" target="_blank" rel="noopener">Ao vivo ↗</a>
+          <button class="btn fav" data-fav="${p.pasta}" aria-pressed="${fav.has(p.pasta)}" title="Quero este">${heart}</button>
+        </div>
+      </div>
+    </article>`;
+  }
+  function render(){
+    const hit = p => (cat === 'todos' || p.categoria === cat) && (!onlyFav || fav.has(p.pasta)) &&
+      (!q || [p.nome, p.cliente, p.resumo, p.tipo, ...(p.destaques||[])].join(' ').toLowerCase().includes(q));
+    const html = cats.map(c => {
+      const items = P.filter(p => p.categoria === c.id && hit(p));
+      return items.length ? `<section class="cat" id="cat-${c.id}"><div class="cat-h"><h2>${esc(c.nome)}</h2><span>${items.length}</span></div><div class="grid">${items.map(card).join('')}</div></section>` : '';
+    }).join('');
+    $('#lista').innerHTML = html;
+    $('#empty').style.display = html ? 'none' : 'block';
+  }
+
+  // escolhidos
+  function syncFav(){
+    localStorage.setItem(KEY, JSON.stringify([...fav]));
+    document.querySelectorAll('[data-fav]').forEach(b => b.setAttribute('aria-pressed', fav.has(b.dataset.fav)));
+    document.querySelectorAll('.card').forEach(c => c.classList.toggle('is-fav', fav.has(c.dataset.id)));
+    const list = P.filter(p => fav.has(p.pasta));
+    $('#favCount').textContent = list.length;
+    $('#trayN').textContent = list.length === 1 ? '1 modelo escolhido' : `${list.length} modelos escolhidos`;
+    $('#trayList').textContent = list.map(p => p.nome).join(', ');
+    $('#tray').classList.toggle('on', list.length > 0);
+    if (cur) $('#pvFav').setAttribute('aria-pressed', fav.has(cur.pasta));
+  }
+  const toggle = id => { fav.has(id) ? fav.delete(id) : fav.add(id); syncFav(); };
+  const msg = () => 'Olá! Vi o seu portfólio e gostei destes modelos:\n' +
+    P.filter(p => fav.has(p.pasta)).map(p => `• ${p.nome} (${p.cliente})`).join('\n') + '\n\nMeu negócio é: ';
+  async function copy(){
+    try { await navigator.clipboard.writeText(msg()); $('#copy').textContent = 'Copiado!'; }
+    catch { prompt('Copie a lista:', msg()); }
+    setTimeout(() => $('#copy').textContent = 'Copiar lista', 1800);
+  }
+  $('#send').onclick = () => C.whatsapp ? window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg())}`, '_blank') : copy();
+  if (!C.whatsapp) $('#send').textContent = 'Copiar escolha', $('#copy').style.display = 'none';
+  $('#copy').onclick = copy;
+  $('#clear').onclick = () => { fav.clear(); syncFav(); if (onlyFav) render(); };
+  $('#favPill').onclick = e => {
+    e.preventDefault(); if (!fav.size) return;
+    onlyFav = true; cat = 'todos'; q = ''; $('#q').value = '';
+    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === 'todos'));
+    render(); $('.bar').scrollIntoView();
+  };
+
+  // prévia
+  let cur = null;
+  function openPv(id){
+    cur = P.find(p => p.pasta === id); if (!cur) return;
+    $('#pvT').innerHTML = `${esc(cur.nome)}<small>${esc(cur.cliente)}</small>`;
+    $('#pvF').src = url(cur); $('#pvOpen').href = url(cur);
+    $('#pvFav').setAttribute('aria-pressed', fav.has(id));
+    $('#pv').classList.add('on'); document.body.style.overflow = 'hidden';
+    if (matchMedia('(max-width:760px)').matches) setDev('mob');
+  }
+  function closePv(){ $('#pv').classList.remove('on'); $('#pvF').src = 'about:blank'; document.body.style.overflow = ''; cur = null; }
+  function setDev(d){
+    $('#pv').classList.toggle('mobile', d === 'mob');
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d));
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setDev(b.dataset.d));
+  $('#pvX').onclick = closePv;
+  $('#pvFav').onclick = () => cur && toggle(cur.pasta);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closePv(); });
+
+  $('#lista').addEventListener('click', e => {
+    const f = e.target.closest('[data-fav]'); if (f) return toggle(f.dataset.fav);
+    const v = e.target.closest('[data-pv]'); if (v) openPv(v.dataset.pv);
+  });
+
+  render(); syncFav();
+})();
+</script>
+</body>
+</html>

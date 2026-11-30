@@ -1,0 +1,809 @@
+<title>Ipê Bar &amp; Brasa</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cardápio, pedidos, reservas, agenda e rotas do Ipê Bar & Brasa, Setor Bueno, Goiânia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: uma coluna de celular (máx. 520px), barra fixa no topo, cartão-herói verde de cerrado,
+   atalhos em grade, agenda, cardápio com pedido e "folhas" que sobem de baixo. */
+:root{
+  --bg:#F0F3EC; --surface:#FFFFFF; --surface-2:#E5EBE0; --line:#D3DCCF;
+  --fg:#14221B; --muted:#56675D;
+  --accent:#F0B323; --on-accent:#1E1704; --accent-soft:#FBEBC1;
+  --green:#1E5A3E; --hero-bg:#1D4A36; --hero-fg:#F4F1E2; --hero-muted:#C9D6C9;
+  --ok:#2A8A55; --closed:#B4472F;
+  --shadow:0 1px 2px rgba(20,34,27,.06),0 8px 24px rgba(20,34,27,.08);
+  --font-display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1712; --surface:#14221B; --surface-2:#1B2D24; --line:#26392F;
+  --fg:#EBF1E7; --muted:#9BAC9F;
+  --accent:#F4BC33; --on-accent:#1E1704; --accent-soft:#3A3115;
+  --green:#82CCA2; --hero-bg:#163A2A; --hero-fg:#F4F1E2; --hero-muted:#B5C5B8;
+  --ok:#5BD08E; --closed:#F08A6C;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1712; --surface:#14221B; --surface-2:#1B2D24; --line:#26392F;
+  --fg:#EBF1E7; --muted:#9BAC9F;
+  --accent:#F4BC33; --on-accent:#1E1704; --accent-soft:#3A3115;
+  --green:#82CCA2; --hero-bg:#163A2A; --hero-fg:#F4F1E2; --hero-muted:#B5C5B8;
+  --ok:#5BD08E; --closed:#F08A6C;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 120px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+body.travado{overflow:hidden}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+/* Barra do topo */
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);
+  display:flex;align-items:center;gap:10px;padding-block:10px;border-bottom:1px solid transparent}
+.topo.rolou{border-bottom-color:var(--line)}
+.marca{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:auto;min-width:0}
+.marca svg{width:30px;height:30px;flex:none}
+.marca span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--closed)}
+.status.aberto i{background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulso 2.4s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+
+/* Herói */
+.heroi{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-fg);border-radius:24px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:16px}
+.heroi .flor{position:absolute;right:-46px;top:-40px;width:210px;height:210px;opacity:.16;pointer-events:none}
+.heroi .flor2{position:absolute;right:70px;top:96px;width:64px;height:64px;opacity:.12;pointer-events:none}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.heroi .eyebrow{color:var(--accent)}
+.heroi h1{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,10vw,46px);line-height:.98;letter-spacing:-.025em}
+.heroi .lead{color:var(--hero-muted);max-width:34ch}
+.nota{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--hero-fg);text-decoration:none;align-self:flex-start;padding:6px 10px 6px 8px;border-radius:10px;background:rgba(255,255,255,.08)}
+.nota b{font-family:var(--font-mono);font-weight:500;font-size:15px}
+.estrelas{color:var(--accent);letter-spacing:1px;font-size:14px}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 12px;white-space:nowrap;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-pri{background:var(--accent);color:var(--on-accent)}
+.btn-hero{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:var(--hero-fg)}
+.acoes .btn-pri{grid-column:1/-1;font-size:16px;min-height:54px}
+.btn-sec{background:var(--surface);border-color:var(--line);color:var(--fg)}
+.btn-wide{width:100%}
+
+/* Hoje */
+.hoje{display:flex;gap:14px;align-items:center;background:var(--accent-soft);border-radius:var(--r);padding:16px}
+.hoje .data{display:grid;place-items:center;width:58px;height:62px;flex:none;border-radius:12px;background:var(--accent);color:var(--on-accent);line-height:1.05;text-align:center}
+.hoje .data small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.hoje .data b{font-family:var(--font-display);font-size:24px;font-weight:800}
+.hoje h3{font-size:17px;font-weight:700}
+.hoje p{font-size:14px;color:var(--muted)}
+.hoje .rot{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);opacity:.75}
+
+/* Atalhos */
+.atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.atalho{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 12px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none;cursor:pointer;text-align:left;min-width:0}
+.atalho .ico{color:var(--green)}
+.atalho b{font-size:14px;font-weight:700;line-height:1.2}
+.atalho small{display:block;font-size:12px;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+
+/* Seções */
+.secao{display:flex;flex-direction:column;gap:14px}
+.secao-cab{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.secao h2{font-family:var(--font-display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.05}
+.secao-cab p{font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:0;color:var(--green);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* Agenda */
+.agenda{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.agenda li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:13px 14px;border-top:1px solid var(--line)}
+.agenda li:first-child{border-top:0}
+.agenda .dia{font-family:var(--font-mono);font-size:13px;color:var(--muted);text-transform:uppercase}
+.agenda .ev{font-weight:600;min-width:0}
+.agenda .ev small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.agenda .hora{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.agenda li.fechado .ev{color:var(--muted);font-weight:500}
+.agenda li.e-hoje{background:var(--accent-soft)}
+.agenda li.e-hoje .dia{color:var(--fg);font-weight:500}
+.pill{display:inline-block;font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--on-accent);vertical-align:2px;margin-left:6px}
+
+/* Cardápio */
+.busca{position:relative}
+.busca .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);width:20px;height:20px}
+.busca input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:0 14px 0 44px;font-size:16px}
+.chips{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:15;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding-block:8px;margin-inline:-4px;padding-inline:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.dica{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.cat{display:flex;flex-direction:column;gap:10px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 120px)}
+.cat h3{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.01em;margin-top:8px}
+.cat h3 small{font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
+.item{display:flex;gap:12px;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.item.tem-qtd{border-color:var(--accent)}
+.item-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.item h4{font-size:16px;font-weight:700;line-height:1.25}
+.item p{font-size:14px;color:var(--muted);line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--fg)}
+.tag.destaque{background:var(--accent-soft)}
+.thumb{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none}
+.item-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;flex:none}
+.preco{font-family:var(--font-mono);font-size:15px;white-space:nowrap}
+.add{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.stepper{display:inline-flex;align-items:center;border-radius:10px;background:var(--accent);color:var(--on-accent);height:36px}
+.stepper button{width:34px;height:36px;border:0;background:none;color:inherit;font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.stepper output{min-width:20px;text-align:center;font-family:var(--font-mono);font-size:15px}
+.vazio{padding:24px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* Rodapé */
+.rodape{display:flex;flex-direction:column;gap:14px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.rodape .linha{display:flex;gap:10px;align-items:flex-start}
+.rodape .ico{width:18px;height:18px;margin-top:2px}
+.dono-btn{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r);border:1px dashed var(--line);background:none;cursor:pointer;text-align:left;color:var(--fg)}
+.dono-btn .ico{color:var(--green);width:22px;height:22px;margin:0}
+.dono-btn small{display:block;color:var(--muted);font-size:13px}
+.credito{font-size:13px;text-align:center}
+.credito b{color:var(--fg)}
+
+/* Barra do pedido */
+.barra-pedido{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.barra-pedido button{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;margin:0 auto;min-height:58px;padding:0 18px;border:0;border-radius:16px;background:var(--fg);color:var(--bg);font-weight:700;font-size:16px;cursor:pointer;box-shadow:var(--shadow)}
+.barra-pedido .qt{display:grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-family:var(--font-mono);font-size:14px}
+.barra-pedido .tot{margin-left:auto;font-family:var(--font-mono);font-weight:500}
+
+/* Folhas (bottom sheets) */
+.folha-wrap{position:fixed;inset:0;z-index:40;background:rgba(8,14,11,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+.folha-wrap.on{opacity:1}
+.folha{width:100%;max-width:560px;max-height:90vh;max-height:90dvh;overflow:auto;background:var(--surface);color:var(--fg);border-radius:24px 24px 0 0;
+  padding:8px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+  display:flex;flex-direction:column;gap:16px;transform:translateY(24px);transition:transform .22s ease}
+.folha-wrap.on .folha{transform:none}
+.folha>*{flex-shrink:0}
+.folha:focus{outline:none}
+.alca{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 0}
+.folha-cab{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.folha-cab h2{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.1}
+.folha-cab p{font-size:14px;color:var(--muted);margin-top:4px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label,.campo .lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.campo input,.campo select,.campo textarea{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;width:100%}
+.campo textarea{height:auto;min-height:72px;padding:12px 14px;resize:vertical}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--fg)}
+.seg input:checked+label{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.seg input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.lista-pedido{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.lp{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.lp:first-child{border-top:0}
+.lp .n{flex:1;min-width:0;font-weight:600}
+.lp .n small{display:block;font-weight:400;color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:18px}
+.total span:last-child{font-family:var(--font-mono);font-weight:500}
+.previa{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:var(--font-mono);font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:220px;overflow:auto}
+.previa-cab{display:flex;justify-content:space-between;align-items:center}
+.aviso{font-size:14px;padding:10px 12px;border-radius:12px;background:var(--accent-soft)}
+.botoes{display:grid;grid-template-columns:1fr;gap:10px}
+.opcao{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r);border:1px solid var(--line);text-decoration:none;background:var(--bg)}
+.opcao b{display:block}
+.opcao small{color:var(--muted);font-size:13px}
+.opcao .ico{color:var(--green)}
+.opcao .seta{margin-left:auto;color:var(--muted)}
+.wifi-box{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.wifi-box .v{font-family:var(--font-mono);font-size:17px}
+.horas{list-style:none;margin:0;padding:0}
+.horas li{display:flex;justify-content:space-between;padding:11px 4px;border-top:1px solid var(--line)}
+.horas li:first-child{border-top:0}
+.horas li span:last-child{font-family:var(--font-mono)}
+.horas li.e-hoje{font-weight:700}
+
+/* Painel do dono */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{padding:14px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.kpi small{display:block;font-size:13px;color:var(--muted)}
+.kpi b{font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok);margin-left:6px}
+.barras{display:flex;flex-direction:column;gap:10px}
+.barra{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.barra .trilho{height:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.barra .trilho i{display:block;height:100%;border-radius:9px;background:var(--green)}
+.barra span:last-child{font-family:var(--font-mono);text-align:right;font-size:13px}
+.selo-ex{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}
+
+@media (max-width:380px){
+  .atalhos{grid-template-columns:repeat(2,1fr)}
+  .barra{grid-template-columns:100px 1fr 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.1-3.6A7.9 7.9 0 0 1 4 12z"/><path d="M9 10.5c.3 1.8 1.7 3.3 3.6 3.9"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.8 4.8 0 0 1 6.4 0"/><circle cx="12" cy="19" r=".8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.2 10.8l7-3.6M8.2 13.2l7 3.6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3.5 16h17v3h-17z"/><circle cx="7.5" cy="13" r=".6"/><circle cx="16.5" cy="13" r=".6"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M12 3l7 18-7-4-7 4z"/></symbol>
+  <symbol id="ipe" viewBox="0 0 40 40">
+    <g fill="var(--accent)">
+      <ellipse cx="20" cy="10.5" rx="6.2" ry="9"/>
+      <ellipse cx="20" cy="10.5" rx="6.2" ry="9" transform="rotate(72 20 20)"/>
+      <ellipse cx="20" cy="10.5" rx="6.2" ry="9" transform="rotate(144 20 20)"/>
+      <ellipse cx="20" cy="10.5" rx="6.2" ry="9" transform="rotate(216 20 20)"/>
+      <ellipse cx="20" cy="10.5" rx="6.2" ry="9" transform="rotate(288 20 20)"/>
+    </g>
+    <circle cx="20" cy="20" r="4.2" fill="var(--hero-bg)"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header class="topo" id="topo">
+    <div class="marca"><svg aria-hidden="true"><use href="#ipe"/></svg><span>Ipê Bar &amp; Brasa</span></div>
+    <span class="status" id="status" role="status"><i></i><span>Carregando horário…</span></span>
+    <button class="icon-btn" id="btn-compartilhar" aria-label="Compartilhar página" data-track="compartilhar"><svg class="ico"><use href="#i-share"/></svg></button>
+  </header>
+
+  <section class="heroi" aria-labelledby="nome">
+    <svg class="flor" aria-hidden="true"><use href="#ipe"/></svg>
+    <svg class="flor2" aria-hidden="true"><use href="#ipe"/></svg>
+    <span class="eyebrow">Setor Bueno · Goiânia</span>
+    <h1 id="nome">Ipê Bar<br>&amp; Brasa</h1>
+    <p class="lead">Chapa quente, chopp trincando e música ao vivo de terça a domingo.</p>
+    <a class="nota" id="nota-google" href="#" target="_blank" rel="noopener" data-track="avaliar">
+      <span class="estrelas" aria-hidden="true">★★★★★</span><b>4,8</b><span>· 1,2 mil no Google</span>
+    </a>
+    <div class="acoes">
+      <a class="btn btn-pri" href="#cardapio" data-track="cardapio"><svg class="ico"><use href="#i-bag"/></svg>Ver cardápio e pedir</a>
+      <button class="btn btn-hero" data-abrir="folha-reserva" data-track="reserva_aberta"><svg class="ico"><use href="#i-cal"/></svg>Reservar</button>
+      <button class="btn btn-hero" data-abrir="folha-rotas" data-track="rotas"><svg class="ico"><use href="#i-pin"/></svg>Como chegar</button>
+    </div>
+  </section>
+
+  <section class="hoje" id="hoje" aria-live="polite"></section>
+
+  <nav class="atalhos" aria-label="Atalhos">
+    <a class="atalho" id="lnk-whats" href="#" target="_blank" rel="noopener" data-track="whatsapp"><svg class="ico"><use href="#i-chat"/></svg><span><b>WhatsApp</b><small>Tire dúvidas</small></span></a>
+    <a class="atalho" id="lnk-insta" href="#" target="_blank" rel="noopener" data-track="instagram"><svg class="ico"><use href="#i-insta"/></svg><span><b>Instagram</b><small id="insta-user"></small></span></a>
+    <button class="atalho" data-abrir="folha-wifi" data-track="wifi"><svg class="ico"><use href="#i-wifi"/></svg><span><b>Wi-Fi</b><small>Copiar senha</small></span></button>
+    <a class="atalho" id="lnk-avaliar" href="#" target="_blank" rel="noopener" data-track="avaliar"><svg class="ico"><use href="#i-star"/></svg><span><b>Avaliar</b><small>No Google</small></span></a>
+    <button class="atalho" data-abrir="folha-horarios" data-track="horarios"><svg class="ico"><use href="#i-clock"/></svg><span><b>Horários</b><small id="hoje-horario"></small></span></button>
+    <button class="atalho" data-abrir="folha-reserva" data-track="reserva_aberta"><svg class="ico"><use href="#i-cal"/></svg><span><b>Reservar</b><small>Mesa ou aniversário</small></span></button>
+  </nav>
+
+  <section class="secao" id="agenda" aria-labelledby="t-agenda">
+    <div class="secao-cab">
+      <div><h2 id="t-agenda">Agenda da semana</h2></div>
+      <button class="link" data-abrir="folha-reserva" data-track="reserva_aberta">Reservar mesa</button>
+    </div>
+    <ul class="agenda" id="lista-agenda"></ul>
+  </section>
+
+  <section class="secao" id="cardapio" aria-labelledby="t-cardapio">
+    <div class="secao-cab">
+      <div><h2 id="t-cardapio">Cardápio</h2></div>
+      <p id="couvert"></p>
+    </div>
+    <div class="busca">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input id="busca" type="search" placeholder="Buscar prato ou bebida" aria-label="Buscar no cardápio" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Categorias"></div>
+    <p class="dica"><svg class="ico" style="width:18px;height:18px;color:var(--green)"><use href="#i-bag"/></svg>Toque em Adicionar, monte o pedido e envie pelo WhatsApp.</p>
+    <div id="lista-cardapio" class="secao" style="gap:22px"></div>
+  </section>
+
+  <footer class="rodape">
+    <div class="linha"><svg class="ico"><use href="#i-pin"/></svg><span id="endereco"></span></div>
+    <div class="linha"><svg class="ico"><use href="#i-chat"/></svg><span id="whats-txt" class="mono"></span></div>
+    <button class="dono-btn" data-abrir="folha-dono">
+      <svg class="ico"><use href="#i-chart"/></svg>
+      <span><b>Painel do dono</b><small>Veja quantas pessoas abriram o cardápio, pediram e reservaram.</small></span>
+    </button>
+    <p class="credito">Página feita por <b>Sua Marca</b> · Demonstração com estabelecimento fictício</p>
+  </footer>
+</div>
+
+<div class="barra-pedido" id="barra-pedido" hidden>
+  <button data-abrir="folha-pedido"><span class="qt" id="bp-qt">0</span><span>Ver pedido</span><span class="tot" id="bp-tot"></span></button>
+</div>
+
+<!-- Folha: pedido -->
+<div class="folha-wrap" id="folha-pedido" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="fp-t" tabindex="-1">
+    <div class="alca"></div>
+    <div class="folha-cab"><div><h2 id="fp-t">Seu pedido</h2><p>Confira e envie direto para o WhatsApp da casa.</p></div><button class="icon-btn" data-fechar aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="lista-pedido" id="fp-lista"></div>
+    <div class="total"><span>Total</span><span id="fp-total"></span></div>
+    <div class="campo"><span class="lbl">Como você quer receber?</span>
+      <div class="seg" role="radiogroup" aria-label="Como receber">
+        <input type="radio" name="modo" id="modo-mesa" value="mesa" checked><label for="modo-mesa">Estou na mesa</label>
+        <input type="radio" name="modo" id="modo-ret" value="retirada"><label for="modo-ret">Vou retirar</label>
+        <input type="radio" name="modo" id="modo-ent" value="entrega"><label for="modo-ent">Entrega</label>
+      </div>
+    </div>
+    <div class="campo" id="c-mesa"><label for="fp-mesa">Número da mesa</label><input id="fp-mesa" inputmode="numeric" placeholder="Ex.: 12"></div>
+    <div class="campo" id="c-end" hidden><label for="fp-end">Endereço de entrega</label><input id="fp-end" placeholder="Rua, número, bairro"><small style="color:var(--muted);font-size:13px">A taxa de entrega é combinada no WhatsApp.</small></div>
+    <div class="campo"><label for="fp-nome">Seu nome</label><input id="fp-nome" autocomplete="given-name" placeholder="Como te chamamos?"></div>
+    <div class="campo"><label for="fp-obs">Observação</label><textarea id="fp-obs" placeholder="Ex.: picanha ao ponto, sem cebola"></textarea></div>
+    <div class="campo"><div class="previa-cab"><span class="lbl">Mensagem que será enviada</span><button class="link" id="fp-copiar">Copiar</button></div><pre class="previa" id="fp-msg"></pre></div>
+    <div class="botoes">
+      <a class="btn btn-pri btn-wide" id="fp-enviar" href="#" target="_blank" rel="noopener" data-track="pedido_enviado"><svg class="ico"><use href="#i-chat"/></svg>Enviar pedido pelo WhatsApp</a>
+      <button class="btn btn-sec btn-wide" id="fp-limpar">Esvaziar pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Folha: reserva -->
+<div class="folha-wrap" id="folha-reserva" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="fr-t" tabindex="-1">
+    <div class="alca"></div>
+    <div class="folha-cab"><div><h2 id="fr-t">Reservar mesa</h2><p>Preencha e a mensagem já sai pronta para a casa confirmar.</p></div><button class="icon-btn" data-fechar aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="dupla">
+      <div class="campo"><label for="fr-data">Data</label><input type="date" id="fr-data"></div>
+      <div class="campo"><label for="fr-hora">Horário</label><select id="fr-hora"></select></div>
+    </div>
+    <p class="aviso" id="fr-aviso" hidden></p>
+    <div class="dupla">
+      <div class="campo"><span class="lbl">Pessoas</span>
+        <div class="stepper" style="align-self:flex-start;height:48px;border-radius:12px">
+          <button type="button" id="fr-menos" aria-label="Menos pessoas" style="height:48px;width:44px">−</button><output id="fr-pessoas" style="min-width:32px">4</output><button type="button" id="fr-mais" aria-label="Mais pessoas" style="height:48px;width:44px">+</button>
+        </div>
+      </div>
+      <div class="campo"><label for="fr-nome">Nome</label><input id="fr-nome" autocomplete="name" placeholder="Seu nome"></div>
+    </div>
+    <div class="campo"><span class="lbl">Ocasião</span>
+      <div class="seg" role="radiogroup" aria-label="Ocasião" id="fr-ocasioes"></div>
+    </div>
+    <div class="campo"><div class="previa-cab"><span class="lbl">Mensagem que será enviada</span><button class="link" id="fr-copiar">Copiar</button></div><pre class="previa" id="fr-msg"></pre></div>
+    <a class="btn btn-pri btn-wide" id="fr-enviar" href="#" target="_blank" rel="noopener" data-track="reserva_enviada"><svg class="ico"><use href="#i-chat"/></svg>Pedir reserva pelo WhatsApp</a>
+  </div>
+</div>
+
+<!-- Folha: rotas -->
+<div class="folha-wrap" id="folha-rotas" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="fro-t" tabindex="-1">
+    <div class="alca"></div>
+    <div class="folha-cab"><div><h2 id="fro-t">Como chegar</h2><p id="fro-end"></p></div><button class="icon-btn" data-fechar aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="botoes">
+      <a class="opcao" id="r-maps" target="_blank" rel="noopener"><svg class="ico"><use href="#i-map"/></svg><span><b>Google Maps</b><small>Rotas e fotos do lugar</small></span><svg class="ico seta"><use href="#i-arrow"/></svg></a>
+      <a class="opcao" id="r-waze" target="_blank" rel="noopener"><svg class="ico"><use href="#i-nav"/></svg><span><b>Waze</b><small>Navegação com trânsito</small></span><svg class="ico seta"><use href="#i-arrow"/></svg></a>
+      <a class="opcao" id="r-uber" target="_blank" rel="noopener"><svg class="ico"><use href="#i-car"/></svg><span><b>Uber</b><small>Destino já preenchido</small></span><svg class="ico seta"><use href="#i-arrow"/></svg></a>
+    </div>
+    <button class="btn btn-sec btn-wide" id="r-copiar">Copiar endereço</button>
+  </div>
+</div>
+
+<!-- Folha: wi-fi -->
+<div class="folha-wrap" id="folha-wifi" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="fw-t" tabindex="-1">
+    <div class="alca"></div>
+    <div class="folha-cab"><div><h2 id="fw-t">Wi-Fi da casa</h2><p>Escolha a rede no celular e cole a senha.</p></div><button class="icon-btn" data-fechar aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="wifi-box">
+      <div><span class="eyebrow" style="color:var(--muted)">Rede</span><div class="v" id="fw-rede"></div></div>
+      <div><span class="eyebrow" style="color:var(--muted)">Senha</span><div class="v" id="fw-senha"></div></div>
+    </div>
+    <button class="btn btn-pri btn-wide" id="fw-copiar">Copiar senha</button>
+  </div>
+</div>
+
+<!-- Folha: horários -->
+<div class="folha-wrap" id="folha-horarios" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="fh-t" tabindex="-1">
+    <div class="alca"></div>
+    <div class="folha-cab"><div><h2 id="fh-t">Horários</h2><p id="fh-status"></p></div><button class="icon-btn" data-fechar aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <ul class="horas" id="fh-lista"></ul>
+  </div>
+</div>
+
+<!-- Folha: painel do dono -->
+<div class="folha-wrap" id="folha-dono" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="fd-t" tabindex="-1">
+    <div class="alca"></div>
+    <div class="folha-cab"><div><h2 id="fd-t">Painel do dono</h2><p>O resumo que chega toda segunda no WhatsApp do dono.</p></div><button class="icon-btn" data-fechar aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <span class="selo-ex" style="align-self:flex-start">Exemplo · semana de 16 a 22 de nov.</span>
+    <div class="kpis">
+      <div class="kpi"><small>Visitas na página</small><b>1.284</b><em>+18%</em></div>
+      <div class="kpi"><small>Pedidos montados</small><b>96</b><em>+9%</em></div>
+      <div class="kpi"><small>Reservas pedidas</small><b>31</b><em>+24%</em></div>
+      <div class="kpi"><small>Valor em pedidos</small><b class="mono" style="font-family:var(--font-display)">R$ 8,7 mil</b></div>
+    </div>
+    <div class="campo"><span class="lbl">O que as pessoas mais tocaram</span><div class="barras" id="fd-barras"></div></div>
+    <div class="campo"><span class="lbl">Pratos mais adicionados</span><div class="barras" id="fd-pratos"></div></div>
+    <div class="campo"><span class="lbl">Seus toques nesta visita</span><div class="barras" id="fd-local"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ======================================================================
+   CONFIGURAÇÃO DO CLIENTE: troque só este bloco para cada estabelecimento.
+   ====================================================================== */
+const CONFIG = {
+  nome: "Ipê Bar & Brasa",
+  nomeCurto: "Ipê",
+  endereco: "Rua T-37, 1200 · Setor Bueno, Goiânia - GO",
+  whatsapp: "5562900000000",           // DDI + DDD + número, só dígitos
+  whatsappExibicao: "(62) 90000-0000",
+  instagram: "ipebarebrasa",
+  linkPagina: "https://ipebar.com.br",
+  notaGoogle: "4,8", avaliacoesGoogle: "1,2 mil",
+  couvert: 15,
+  wifi: { rede: "Ipe_Clientes", senha: "chopptrincando" },
+  // 0 = domingo ... 6 = sábado. null = fechado. Fechamento depois da meia-noite funciona normalmente.
+  horarios: {
+    0: ["12:00", "22:00"], 1: null, 2: ["17:00", "00:00"], 3: ["17:00", "00:00"],
+    4: ["17:00", "00:00"], 5: ["17:00", "02:00"], 6: ["12:00", "02:00"]
+  },
+  agenda: {
+    0: { titulo: "Feijoada e roda de samba", detalhe: "Samba de raiz no quintal", hora: "13:00" },
+    1: null,
+    2: { titulo: "Voz e violão sertanejo raiz", detalhe: "Modão das antigas", hora: "20:00" },
+    3: { titulo: "Quiz de boteco", detalhe: "Time vencedor ganha a rodada", hora: "20:30" },
+    4: { titulo: "Chopp em dobro", detalhe: "Na compra de um, leva dois até as 20h", hora: "17:00" },
+    5: { titulo: "Pagode ao vivo", detalhe: "Grupo Pé de Ipê", hora: "21:00" },
+    6: { titulo: "Happy hour + DJ", detalhe: "Chapa a partir das 12h, DJ às 22h", hora: "22:00" }
+  },
+  ocasioes: ["Sem ocasião", "Aniversário", "Encontro", "Empresa", "Jogo no telão"],
+  categorias: [
+    { id: "petiscos", nome: "Petiscos" },
+    { id: "chapas", nome: "Chapas" },
+    { id: "pratos", nome: "Pratos" },
+    { id: "drinks", nome: "Drinks" },
+    { id: "chopp", nome: "Chopp e cervejas" },
+    { id: "sem-alcool", nome: "Sem álcool" },
+    { id: "sobremesas", nome: "Sobremesas" }
+  ],
+  // img: "fotos/torresmo.jpg" mostra a foto do prato quando houver.
+  itens: [
+    { id: 1, cat: "petiscos", nome: "Torresmo de rolo", desc: "Barriga de porco enrolada, assada e frita até pururucar. Vem com limão e vinagrete.", preco: 34.9, tag: "Mais pedido", serve: "Serve 2" },
+    { id: 2, cat: "petiscos", nome: "Pastel de queijo com pequi", desc: "Seis unidades de massa crocante, queijo derretido e pequi desfiado.", preco: 32.9, serve: "6 un." },
+    { id: 3, cat: "petiscos", nome: "Mandioca com carne de sol", desc: "Mandioca frita, carne de sol desfiada na manteiga de garrafa e cebola roxa.", preco: 49.9, serve: "Serve 2 a 3" },
+    { id: 4, cat: "petiscos", nome: "Bolinho de arroz com costela", desc: "Oito bolinhos recheados com costela desfiada e queijo.", preco: 36.9, serve: "8 un." },
+    { id: 5, cat: "petiscos", nome: "Pamonha frita", desc: "Fatias de pamonha de sal douradas na chapa, com requeijão cremoso.", preco: 29.9, tag: "Da casa" },
+    { id: 6, cat: "chapas", nome: "Chapa do Ipê", desc: "Picanha, linguiça de pernil, mandioca, queijo coalho e vinagrete, chiando na chapa de ferro.", preco: 139.9, tag: "Carro-chefe", serve: "Serve 3" },
+    { id: 7, cat: "chapas", nome: "Contra-filé acebolado", desc: "Tiras de contra-filé com cebola caramelizada, batata rústica e farofa.", preco: 109.9, serve: "Serve 2 a 3" },
+    { id: 8, cat: "chapas", nome: "Frango com bacon na chapa", desc: "Cubos de sobrecoxa, bacon crocante, mandioca e molho de alho.", preco: 89.9, serve: "Serve 2" },
+    { id: 9, cat: "pratos", nome: "Galinhada com pequi", desc: "Arroz amarelinho de açafrão, frango caipira, pequi e cheiro-verde.", preco: 84.9, tag: "Receita goiana", serve: "Serve 2" },
+    { id: 10, cat: "pratos", nome: "Empadão goiano", desc: "Massa podre recheada com frango, linguiça, guariroba, ovo e queijo.", preco: 38.9, serve: "Individual" },
+    { id: 11, cat: "pratos", nome: "Arroz carreteiro", desc: "Arroz com carne seca, linguiça, bacon e couve fininha por cima.", preco: 79.9, serve: "Serve 2" },
+    { id: 12, cat: "drinks", nome: "Caipirinha de cagaita", desc: "Cachaça artesanal de Goiás, cagaita do cerrado e limão.", preco: 26.9, tag: "Autoral" },
+    { id: 13, cat: "drinks", nome: "Caipirinha de limão", desc: "Cachaça, limão taiti e açúcar. Também com vodca ou saquê.", preco: 22.9 },
+    { id: 14, cat: "drinks", nome: "Gin com caju e alecrim", desc: "Gin, suco de caju, tônica e alecrim tostado.", preco: 32.9 },
+    { id: 15, cat: "drinks", nome: "Aperol spritz", desc: "Aperol, espumante, água com gás e laranja.", preco: 34.9 },
+    { id: 16, cat: "chopp", nome: "Chopp pilsen 300 ml", desc: "Tirado na hora, colarinho de dois dedos.", preco: 11.9 },
+    { id: 17, cat: "chopp", nome: "Chopp pilsen 500 ml", desc: "A caneca grande.", preco: 17.9, tag: "Mais pedido" },
+    { id: 18, cat: "chopp", nome: "Cerveja 600 ml", desc: "Pergunte as marcas do dia no balde de gelo.", preco: 16.9 },
+    { id: 19, cat: "chopp", nome: "Long neck", desc: "Puro malte, sem glúten ou zero álcool.", preco: 12.9 },
+    { id: 20, cat: "sem-alcool", nome: "Suco de cajá", desc: "Polpa da fruta, com ou sem açúcar.", preco: 12.9 },
+    { id: 21, cat: "sem-alcool", nome: "Limonada suíça", desc: "Limão batido com leite condensado e gelo.", preco: 13.9 },
+    { id: 22, cat: "sem-alcool", nome: "Refrigerante lata", desc: "Cola, guaraná ou limão. Normal ou zero.", preco: 7.9 },
+    { id: 23, cat: "sem-alcool", nome: "Água com gás", desc: "Garrafa 500 ml.", preco: 6.5 },
+    { id: 24, cat: "sobremesas", nome: "Doce de leite com queijo", desc: "Doce de leite de corte e queijo minas curado. Clássico da roça.", preco: 18.9 },
+    { id: 25, cat: "sobremesas", nome: "Pudim de leite", desc: "Furadinho do jeito da vó, com calda de caramelo.", preco: 16.9 }
+  ]
+};
+
+/* ============================== Utilidades ============================== */
+const $ = s => document.querySelector(s);
+const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+const DIAS_C = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const semAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const paraMin = hhmm => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+const fmtMin = m => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+const fmtH = m => { m = ((m % 1440) + 1440) % 1440; const h = String(Math.floor(m / 60)).padStart(2, "0"), mm = m % 60; return mm ? `${h}h${String(mm).padStart(2, "0")}` : `${h}h`; };
+
+function agora() {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return { dia: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday")), min: (Number(g("hour")) % 24) * 60 + Number(g("minute")), iso: `${g("year")}-${g("month")}-${g("day")}` };
+}
+function faixa(d) {
+  const h = CONFIG.horarios[d]; if (!h) return null;
+  const a = paraMin(h[0]); let b = paraMin(h[1]); if (b <= a) b += 1440; return [a, b];
+}
+function situacao() {
+  const { dia, min } = agora();
+  const hoje = faixa(dia), ontem = faixa((dia + 6) % 7);
+  if (hoje && min >= hoje[0] && min < hoje[1]) return { aberto: true, noite: dia, texto: `Aberto até ${fmtH(hoje[1])}`, longo: `Aberto agora. Fecha às ${fmtMin(hoje[1])}.` };
+  if (ontem && ontem[1] > 1440 && min < ontem[1] - 1440) return { aberto: true, noite: (dia + 6) % 7, texto: `Aberto até ${fmtH(ontem[1])}`, longo: `Aberto agora. Fecha às ${fmtMin(ontem[1])}.` };
+  if (hoje && min < hoje[0]) return { aberto: false, noite: dia, texto: `Abre hoje ${fmtH(hoje[0])}`, longo: `Fechado agora. Abre hoje às ${fmtMin(hoje[0])}.` };
+  for (let i = 1; i <= 7; i++) {
+    const d = (dia + i) % 7, f = faixa(d);
+    const quando = i === 1 ? "amanhã" : DIAS[d].toLowerCase();
+    if (f) return { aberto: false, noite: d, proximo: true, texto: `Abre ${i === 1 ? "amanhã" : DIAS_C[d].toLowerCase()} ${fmtH(f[0])}`, longo: `Fechado agora. Abre ${quando} às ${fmtMin(f[0])}.` };
+  }
+  return { aberto: false, noite: dia, texto: "Fechado", longo: "Fechado." };
+}
+const horarioTxt = d => { const h = CONFIG.horarios[d]; return h ? `${h[0]} às ${h[1]}` : "Fechado"; };
+
+/* Contagem de toques (neste aparelho; na versão real vai para um painel) */
+let toques = {};
+try { toques = JSON.parse(localStorage.getItem("toques") || "{}") || {}; } catch (e) { toques = {}; }
+function track(k) {
+  toques[k] = (toques[k] || 0) + 1;
+  try { localStorage.setItem("toques", JSON.stringify(toques)); } catch (e) {}
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-track]"); if (t) track(t.dataset.track); });
+
+let toastTimer;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 2200); }
+async function copiar(texto, alvo) {
+  try { await navigator.clipboard.writeText(texto); toast("Copiado"); }
+  catch (e) {
+    if (alvo) { const r = document.createRange(); r.selectNodeContents(alvo); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    toast("Texto selecionado. Use Copiar do seu celular.");
+  }
+}
+
+/* ============================== Status e hoje ============================== */
+function pintarStatus() {
+  const s = situacao();
+  const el = $("#status"); el.classList.toggle("aberto", s.aberto); el.querySelector("span").textContent = s.texto;
+  const { dia } = agora();
+  $("#hoje-horario").textContent = CONFIG.horarios[dia] ? `Hoje ${horarioTxt(dia).replace(" às ", "–")}` : "Hoje fechado";
+  $("#fh-status").textContent = s.longo;
+  el.setAttribute("aria-label", s.longo);
+
+  const d = s.noite, ev = CONFIG.agenda[d];
+  const rot = s.proximo ? `Próxima noite · ${DIAS[d]}` : (d === dia ? "Hoje à noite" : "Rolando agora");
+  $("#hoje").innerHTML = ev
+    ? `<div class="data"><small>${DIAS_C[d]}</small><b>${ev.hora.slice(0, 2)}h</b></div>
+       <div style="min-width:0"><span class="rot">${rot}</span><h3>${esc(ev.titulo)}</h3><p>${esc(ev.detalhe)} · couvert ${brl(CONFIG.couvert)}</p></div>`
+    : `<div class="data"><small>${DIAS_C[d]}</small><b>—</b></div><div><span class="rot">${rot}</span><h3>Casa aberta, sem atração</h3><p>Chopp gelado e chapa quente do mesmo jeito.</p></div>`;
+
+  $("#lista-agenda").innerHTML = [2, 3, 4, 5, 6, 0, 1].map(i => {
+    const e = CONFIG.agenda[i], h = CONFIG.horarios[i];
+    const cls = [i === d ? "e-hoje" : "", !h ? "fechado" : ""].join(" ").trim();
+    return `<li class="${cls}"><span class="dia">${DIAS_C[i]}</span>
+      <span class="ev">${!h ? "Fechado para descanso" : esc(e ? e.titulo : "Casa aberta")}${i === d ? `<span class="pill">${d === dia ? "Hoje" : "Próxima"}</span>` : ""}${e && h ? `<small>${esc(e.detalhe)}</small>` : ""}</span>
+      <span class="hora">${e && h ? e.hora : ""}</span></li>`;
+  }).join("");
+
+  $("#fh-lista").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<li class="${i === dia ? "e-hoje" : ""}"><span>${DIAS[i]}${i === dia ? " (hoje)" : ""}</span><span>${horarioTxt(i)}</span></li>`).join("");
+}
+
+/* ============================== Cardápio ============================== */
+const carrinho = new Map();
+let filtro = "";
+
+function lado(it) {
+  const q = carrinho.get(it.id) || 0;
+  const ctrl = q
+    ? `<div class="stepper"><button data-menos="${it.id}" aria-label="Tirar um ${esc(it.nome)}">−</button><output>${q}</output><button data-mais="${it.id}" aria-label="Mais um ${esc(it.nome)}">+</button></div>`
+    : `<button class="add" data-mais="${it.id}" aria-label="Adicionar ${esc(it.nome)}">+ Adicionar</button>`;
+  return `<span class="preco">${brl(it.preco)}</span>${ctrl}`;
+}
+function cartao(it) {
+  const tags = [it.tag ? `<span class="tag destaque">${esc(it.tag)}</span>` : "", it.serve ? `<span class="tag">${esc(it.serve)}</span>` : ""].join("");
+  return `<article class="item${carrinho.get(it.id) ? " tem-qtd" : ""}" data-item="${it.id}">
+    ${it.img ? `<img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">` : ""}
+    <div class="item-main"><h4>${esc(it.nome)}</h4><p>${esc(it.desc)}</p>${tags ? `<div class="meta">${tags}</div>` : ""}</div>
+    <div class="item-side" data-lado="${it.id}">${lado(it)}</div></article>`;
+}
+function pintarCardapio() {
+  const f = semAcento(filtro.trim());
+  const html = CONFIG.categorias.map(c => {
+    const its = CONFIG.itens.filter(i => i.cat === c.id && (!f || semAcento(i.nome + " " + i.desc).includes(f)));
+    if (!its.length) return "";
+    return `<div class="cat" id="cat-${c.id}"><h3>${esc(c.nome)}<small>${its.length} ${its.length === 1 ? "item" : "itens"}</small></h3>${its.map(cartao).join("")}</div>`;
+  }).join("");
+  $("#lista-cardapio").innerHTML = html || `<p class="vazio">Nada encontrado para “${esc(filtro)}”. Tente “chopp” ou “pequi”.</p>`;
+}
+function atualizarItem(id) {
+  const it = CONFIG.itens.find(i => i.id === id);
+  document.querySelectorAll(`[data-lado="${id}"]`).forEach(el => el.innerHTML = lado(it));
+  document.querySelectorAll(`[data-item="${id}"]`).forEach(el => el.classList.toggle("tem-qtd", !!carrinho.get(id)));
+}
+function mudar(id, delta) {
+  const q = Math.max(0, (carrinho.get(id) || 0) + delta);
+  if (q) carrinho.set(id, q); else carrinho.delete(id);
+  if (delta > 0) track("item_" + id);
+  atualizarItem(id); pintarBarra(); if (!$("#folha-pedido").hidden) pintarPedido();
+}
+function itensCarrinho() { return [...carrinho].map(([id, q]) => ({ it: CONFIG.itens.find(i => i.id === id), q })); }
+function totalCarrinho() { return itensCarrinho().reduce((s, { it, q }) => s + it.preco * q, 0); }
+function pintarBarra() {
+  const n = [...carrinho.values()].reduce((a, b) => a + b, 0);
+  $("#barra-pedido").hidden = n === 0;
+  $("#bp-qt").textContent = n; $("#bp-tot").textContent = brl(totalCarrinho());
+}
+document.addEventListener("click", e => {
+  const mais = e.target.closest("[data-mais]"), menos = e.target.closest("[data-menos]");
+  const b = mais || menos; if (!b) return;
+  const lugar = b.closest("[data-lado]") ? `[data-lado="${b.closest("[data-lado]").dataset.lado}"]` : "#fp-lista";
+  const id = Number(mais ? mais.dataset.mais : menos.dataset.menos);
+  mudar(id, mais ? 1 : -1);
+  const volta = document.querySelector(`${lugar} [data-${mais ? "mais" : "menos"}="${id}"]`) || document.querySelector(`${lugar} [data-mais="${id}"]`);
+  if (volta) volta.focus({ preventScroll: true });
+});
+
+function pintarChips() {
+  $("#chips").innerHTML = CONFIG.categorias.map((c, i) => `<button class="chip" data-cat="${c.id}" aria-pressed="${i === 0}">${esc(c.nome)}</button>`).join("");
+}
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  if (filtro) { filtro = ""; $("#busca").value = ""; pintarCardapio(); }
+  marcarChip(b.dataset.cat);
+  const alvo = document.getElementById("cat-" + b.dataset.cat);
+  if (alvo) alvo.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+});
+function marcarChip(id) {
+  document.querySelectorAll(".chip").forEach(c => { const on = c.dataset.cat === id; c.setAttribute("aria-pressed", on); if (on) c.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+}
+$("#busca").addEventListener("input", e => { filtro = e.target.value; pintarCardapio(); });
+
+/* Chip ativo conforme a rolagem */
+let rafRolagem;
+addEventListener("scroll", () => {
+  cancelAnimationFrame(rafRolagem);
+  rafRolagem = requestAnimationFrame(() => {
+    $("#topo").classList.toggle("rolou", scrollY > 8);
+    const cats = [...document.querySelectorAll(".cat")]; if (!cats.length) return;
+    let atual = null;
+    for (const c of cats) { if (c.getBoundingClientRect().top < 160) atual = c; }
+    if (atual) { const id = atual.id.replace("cat-", ""); const ativo = document.querySelector('.chip[aria-pressed="true"]'); if (!ativo || ativo.dataset.cat !== id) marcarChip(id); }
+  });
+}, { passive: true });
+
+/* ============================== Folha: pedido ============================== */
+const modo = () => document.querySelector('input[name="modo"]:checked').value;
+function msgPedido() {
+  const linhas = itensCarrinho().map(({ it, q }) => `• ${q}x ${it.nome} (${brl(it.preco * q)})`);
+  const m = modo(), mesa = $("#fp-mesa").value.trim(), end = $("#fp-end").value.trim(), nome = $("#fp-nome").value.trim(), obs = $("#fp-obs").value.trim();
+  const local = m === "mesa" ? `Estou na mesa ${mesa || "(informar número)"}` : m === "retirada" ? "Vou retirar no balcão" : `Entregar em: ${end || "(informar endereço)"}`;
+  return [`Olá, ${CONFIG.nomeCurto}! Pedido feito pela página:`, "", ...linhas, "", `Total: ${brl(totalCarrinho())}`, local, nome ? `Nome: ${nome}` : null, obs ? `Obs.: ${obs}` : null].filter(x => x !== null).join("\n");
+}
+function pintarPedido() {
+  const lista = itensCarrinho();
+  if (!lista.length) { fechar(); return; }
+  $("#fp-lista").innerHTML = lista.map(({ it, q }) => `<div class="lp"><span class="n">${esc(it.nome)}<small>${brl(it.preco)} cada</small></span>
+    <div class="stepper"><button data-menos="${it.id}" aria-label="Tirar um ${esc(it.nome)}">−</button><output>${q}</output><button data-mais="${it.id}" aria-label="Mais um ${esc(it.nome)}">+</button></div></div>`).join("");
+  $("#fp-total").textContent = brl(totalCarrinho());
+  const m = modo(); $("#c-mesa").hidden = m !== "mesa"; $("#c-end").hidden = m !== "entrega";
+  const msg = msgPedido(); $("#fp-msg").textContent = msg; $("#fp-enviar").href = waLink(msg);
+}
+["#fp-mesa", "#fp-end", "#fp-nome", "#fp-obs"].forEach(s => $(s).addEventListener("input", pintarPedido));
+document.querySelectorAll('input[name="modo"]').forEach(r => r.addEventListener("change", pintarPedido));
+$("#fp-copiar").addEventListener("click", () => copiar($("#fp-msg").textContent, $("#fp-msg")));
+$("#fp-limpar").addEventListener("click", () => { const ids = [...carrinho.keys()]; carrinho.clear(); ids.forEach(atualizarItem); pintarBarra(); fechar(); toast("Pedido esvaziado"); });
+$("#fp-enviar").addEventListener("click", () => toast("Abrindo o WhatsApp…"));
+
+/* ============================== Folha: reserva ============================== */
+let pessoas = 4, ocasiao = CONFIG.ocasioes[0];
+function prepararReserva() {
+  const { iso } = agora();
+  const d = $("#fr-data"); d.min = iso;
+  if (!d.value) {
+    const base = new Date(iso + "T12:00:00");
+    for (let i = 0; i < 7; i++) {
+      const t = new Date(base); t.setDate(base.getDate() + i);
+      if (CONFIG.horarios[t.getDay()]) { d.value = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; break; }
+    }
+  }
+  const horas = []; for (let m = paraMin("12:00"); m <= paraMin("23:00"); m += 30) horas.push(fmtMin(m));
+  $("#fr-hora").innerHTML = horas.map(h => `<option${h === "20:00" ? " selected" : ""}>${h}</option>`).join("");
+  $("#fr-ocasioes").innerHTML = CONFIG.ocasioes.map((o, i) => `<input type="radio" name="ocasiao" id="oc-${i}" value="${esc(o)}"${i === 0 ? " checked" : ""}><label for="oc-${i}">${esc(o)}</label>`).join("");
+  $("#fr-ocasioes").addEventListener("change", e => { ocasiao = e.target.value; pintarReserva(); });
+}
+function pintarReserva() {
+  const val = $("#fr-data").value;
+  const dt = val ? new Date(val + "T12:00:00") : null;
+  const dia = dt ? dt.getDay() : null;
+  const hora = $("#fr-hora").value, nome = $("#fr-nome").value.trim();
+  const aviso = $("#fr-aviso");
+  if (dia !== null && !CONFIG.horarios[dia]) { aviso.hidden = false; aviso.textContent = `${DIAS[dia]} a casa fica fechada. Escolha outro dia.`; }
+  else if (dia !== null) {
+    const f = faixa(dia), m = paraMin(hora);
+    if (m < f[0] || m >= f[1]) { aviso.hidden = false; aviso.textContent = `${DIAS[dia]} abrimos ${horarioTxt(dia)}. Escolha um horário dentro desse período.`; }
+    else aviso.hidden = true;
+  } else aviso.hidden = true;
+  const dataBR = dt ? `${dt.toLocaleDateString("pt-BR")} (${DIAS[dia].toLowerCase()})` : "(escolher data)";
+  const msg = [`Olá, ${CONFIG.nomeCurto}! Quero reservar uma mesa:`, "", `Data: ${dataBR}`, `Horário: ${hora}`, `Pessoas: ${pessoas}`, `Nome: ${nome || "(informar)"}`, ocasiao !== CONFIG.ocasioes[0] ? `Ocasião: ${ocasiao}` : null].filter(x => x !== null).join("\n");
+  $("#fr-msg").textContent = msg; $("#fr-enviar").href = waLink(msg);
+  $("#fr-pessoas").textContent = pessoas;
+}
+["#fr-data", "#fr-hora", "#fr-nome"].forEach(s => { $(s).addEventListener("input", pintarReserva); $(s).addEventListener("change", pintarReserva); });
+$("#fr-menos").addEventListener("click", () => { pessoas = Math.max(1, pessoas - 1); pintarReserva(); });
+$("#fr-mais").addEventListener("click", () => { pessoas = Math.min(40, pessoas + 1); pintarReserva(); });
+$("#fr-copiar").addEventListener("click", () => copiar($("#fr-msg").textContent, $("#fr-msg")));
+
+/* ============================== Painel do dono ============================== */
+function barras(alvo, linhas) {
+  const max = Math.max(1, ...linhas.map(l => l[1]));
+  $(alvo).innerHTML = linhas.map(([n, v]) => `<div class="barra"><span>${esc(n)}</span><span class="trilho"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span>${v.toLocaleString("pt-BR")}</span></div>`).join("");
+}
+function pintarDono() {
+  barras("#fd-barras", [["Cardápio", 842], ["Como chegar", 210], ["WhatsApp", 177], ["Wi-Fi", 134], ["Reservar", 88], ["Instagram", 61]]);
+  barras("#fd-pratos", [["Chopp 500 ml", 74], ["Torresmo de rolo", 58], ["Chapa do Ipê", 41], ["Caipirinha de cagaita", 33]]);
+  const nomes = { cardapio: "Cardápio", rotas: "Como chegar", whatsapp: "WhatsApp", wifi: "Wi-Fi", reserva_aberta: "Reservar", instagram: "Instagram", avaliar: "Avaliar", horarios: "Horários", compartilhar: "Compartilhar", pedido_enviado: "Pedido enviado", reserva_enviada: "Reserva enviada" };
+  const itensAdd = Object.entries(toques).filter(([k]) => k.startsWith("item_")).reduce((s, [, v]) => s + v, 0);
+  const linhas = Object.entries(nomes).map(([k, n]) => [n, toques[k] || 0]).filter(l => l[1] > 0);
+  if (itensAdd) linhas.unshift(["Itens adicionados", itensAdd]);
+  if (linhas.length) barras("#fd-local", linhas);
+  else $("#fd-local").innerHTML = `<p style="color:var(--muted);font-size:14px">Nada ainda. Feche o painel, toque nos botões da página e volte aqui para ver a contagem.</p>`;
+}
+
+/* ============================== Folhas (abrir/fechar) ============================== */
+let focoAnterior = null;
+function abrir(id) {
+  fechar(true);
+  const w = document.getElementById(id); if (!w) return;
+  if (id === "folha-pedido") pintarPedido();
+  if (id === "folha-reserva") pintarReserva();
+  if (id === "folha-dono") pintarDono();
+  focoAnterior = document.activeElement;
+  w.hidden = false; document.body.classList.add("travado");
+  requestAnimationFrame(() => { w.classList.add("on"); w.querySelector(".folha").focus(); });
+}
+function fechar(silencioso) {
+  document.querySelectorAll(".folha-wrap:not([hidden])").forEach(w => { w.classList.remove("on"); w.hidden = true; });
+  document.body.classList.remove("travado");
+  if (!silencioso && focoAnterior && document.contains(focoAnterior)) focoAnterior.focus();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-abrir]"); if (a) { e.preventDefault(); abrir(a.dataset.abrir); return; }
+  if (e.target.closest("[data-fechar]") || e.target.classList.contains("folha-wrap")) fechar();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+/* ============================== Início ============================== */
+function iniciar() {
+  const end = encodeURIComponent(CONFIG.endereco);
+  $("#lnk-whats").href = waLink(`Olá, ${CONFIG.nomeCurto}! Vim pela página e tenho uma dúvida.`);
+  $("#lnk-insta").href = `https://www.instagram.com/${CONFIG.instagram}/`;
+  $("#insta-user").textContent = "@" + CONFIG.instagram;
+  const linkAvaliar = `https://www.google.com/maps/search/?api=1&query=${end}`;
+  $("#lnk-avaliar").href = linkAvaliar; $("#nota-google").href = linkAvaliar;
+  $("#r-maps").href = `https://www.google.com/maps/search/?api=1&query=${end}`;
+  $("#r-waze").href = `https://waze.com/ul?q=${end}&navigate=yes`;
+  $("#r-uber").href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=${end}`;
+  $("#fro-end").textContent = CONFIG.endereco; $("#endereco").textContent = CONFIG.endereco;
+  $("#whats-txt").textContent = CONFIG.whatsappExibicao;
+  $("#couvert").textContent = `Couvert artístico ${brl(CONFIG.couvert)}`;
+  $("#fw-rede").textContent = CONFIG.wifi.rede; $("#fw-senha").textContent = CONFIG.wifi.senha;
+  $("#fw-copiar").addEventListener("click", () => copiar(CONFIG.wifi.senha, $("#fw-senha")));
+  $("#r-copiar").addEventListener("click", () => copiar(CONFIG.endereco, $("#fro-end")));
+  $("#btn-compartilhar").addEventListener("click", () => copiar(CONFIG.linkPagina, null));
+  pintarStatus(); setInterval(pintarStatus, 60000);
+  pintarChips(); pintarCardapio(); prepararReserva(); pintarReserva(); pintarBarra();
+}
+iniciar();
+</script>

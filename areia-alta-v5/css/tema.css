@@ -1,0 +1,18 @@
+/* Identidade do cliente no modelo 5: cores e fontes.
+   Papéis: --tinta (fundo escuro), --tinta-2 (cartões), --papel (texto claro), --destaque e --sol (neon: grifo, dia escolhido),
+   --cta (alerta e segundo acento), --grad (botões), --lilas (dias de treino no calendário).
+   Exemplo: Areia Alta (arena fictícia) na paleta "clube noturno": verde-noite, neon limão, laranja e lilás. */
+:root {
+  --tinta: #0B1411;
+  --tinta-2: #14231D;
+  --papel: #EEF6EA;
+  --destaque: #C6FF3D;
+  --destaque-claro: #EAFFC2;
+  --sol: #C6FF3D;
+  --cta: #FF7A3D;
+  --grad: linear-gradient(100deg, #C6FF3D 0%, #7DFF8A 100%);
+  --lilas: #A98BFF;
+  --sobre-grad: #0B1411; /* texto sobre o gradiente (claro aqui, então escuro) */
+  --titulo: "Unbounded", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, sans-serif;
+}

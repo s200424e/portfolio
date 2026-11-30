@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>D'Burguer (Deusinha Lanches) · Hambúrguer, hot dog e espetinho no Sol Nascente</title>
+  <meta name="description" content="D'Burguer, a antiga Deusinha Lanches: hambúrguer, hot dog, lanches de frango, fritas, espetinho e jantinha no Sol Nascente, Ceilândia/DF. Monte seu pedido e mande pronto no WhatsApp. Delivery e salão, quarta a segunda, 18h às 00h.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0a0b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="D'Burguer · A sua melhor escolha!">
+  <meta property="og:description" content="Monte seu lanche do seu jeito e mande o pedido pronto no WhatsApp. Delivery e salão no Sol Nascente.">
+  <meta property="og:image" content="img/compartilhar.jpg">
+  <link rel="icon" href="img/icone-192.png">
+  <link rel="apple-touch-icon" href="img/icone-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css?v=11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "D'Burguer (Deusinha Lanches)",
+    "alternateName": "Deusinha Lanches",
+    "slogan": "A sua melhor escolha!",
+    "servesCuisine": ["Hambúrguer", "Hot dog", "Lanches", "Espetinho"],
+    "priceRange": "R$ 9,99 a R$ 26,99",
+    "telephone": "+55 61 98218-9055",
+    "acceptsReservations": false,
+    "hasMenu": "#cardapio",
+    "address": {"@type": "PostalAddress", "streetAddress": "Via NM3, SH Sol Nascente, 81", "addressLocality": "Ceilândia, Brasília", "addressRegion": "DF", "postalCode": "72275-109", "addressCountry": "BR"},
+    "geo": {"@type": "GeoCoordinates", "latitude": -15.8093918, "longitude": -48.1535278},
+    "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Monday"], "opens": "18:00", "closes": "23:59"}],
+    "sameAs": ["https://instagram.com/deusinhalanches"]
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#cardapio">Pular para o cardápio</a>
+
+  <header class="topo" id="topo">
+    <a class="marca" href="#" aria-label="D'Burguer, início">
+      <span class="marca-d" data-logo></span>
+      <span class="marca-txt"><b>BURGUER</b><i>A sua melhor escolha!</i></span>
+    </a>
+    <span class="status" id="status" aria-live="polite"><i></i><span>…</span></span>
+    <nav class="menu" aria-label="Seções">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#salao">Salão</a>
+      <a href="#onde">Onde fica</a>
+    </nav>
+    <button class="btn-sacola" id="abrirSacola" aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="qtd" id="qtdTopo">0</span>
+    </button>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ ABERTURA ============ -->
+    <section class="hero">
+      <div class="hero-txt">
+        <p class="kicker"><span class="pino"></span> Sol Nascente · Ceilândia</p>
+        <h1>O lanche <em>caprichado</em> do Sol Nascente.</h1>
+        <p class="lead">Monte o seu do seu jeito, tira o que não gosta, põe mais bacon, e o pedido chega <b>pronto</b> no nosso WhatsApp. Sem fila de mensagem e sem erro no pedido.</p>
+        <div class="hero-btns">
+          <a class="btn btn-rosa" href="#cardapio">Fazer meu pedido</a>
+          <button class="btn btn-linha" id="repetir" hidden>Pedir o de sempre</button>
+          <a class="btn btn-linha" data-zap href="#">Chamar no WhatsApp</a>
+        </div>
+        <ul class="chips">
+          <li>🛵 Delivery</li><li>🍽️ Salão com mesas</li><li>🍺 Cerveja gelada</li><li>💸 A partir de R$ 9,99</li>
+        </ul>
+      </div>
+
+      <div class="palco" id="palco">
+        <div class="vitrine">
+          <div class="aro" aria-hidden="true"></div>
+          <div class="respingo" aria-hidden="true" data-respingo></div>
+          <div class="lanche-hero" id="lancheHero"></div>
+        </div>
+        <div class="etiqueta" id="etiqueta">
+          <div><small id="etqCat">Da casa</small><strong id="etqNome">…</strong><span id="etqIng"></span></div>
+          <div class="etq-dir"><b id="etqPreco"></b><button class="btn btn-rosa btn-p" id="etqBtn">Quero esse</button></div>
+        </div>
+        <div class="pontos" id="pontos" role="tablist" aria-label="Destaques"></div>
+      </div>
+    </section>
+
+    <div class="promo" id="promo" hidden></div>
+
+    <div class="faixa" aria-hidden="true"><div class="letreiro"><div class="trilho">
+      <span>X-TUDO 2.0</span><b>✦</b><span>DOG MEXIDÃO DA LEIA</span><b>✦</b><span>ESPECIAL DEUSINHA</span><b>✦</b><span>JANTINHA + ESPETO</span><b>✦</b><span>FRITAS COM QUEIJO E BACON</span><b>✦</b><span>MEGA BURGUER</span><b>✦</b><span>CREME DE CUPUAÇU</span><b>✦</b>
+      <span>X-TUDO 2.0</span><b>✦</b><span>DOG MEXIDÃO DA LEIA</span><b>✦</b><span>ESPECIAL DEUSINHA</span><b>✦</b><span>JANTINHA + ESPETO</span><b>✦</b><span>FRITAS COM QUEIJO E BACON</span><b>✦</b><span>MEGA BURGUER</span><b>✦</b><span>CREME DE CUPUAÇU</span><b>✦</b>
+    </div></div></div>
+
+    <!-- ============ COMO PEDIR ============ -->
+    <section class="passos">
+      <h2 class="titulo">Pedir é <span>assim</span></h2>
+      <ol>
+        <li><b>1</b><h3>Escolha</h3><p>Hambúrguer, dog, frango, fritas, espetinho, jantinha, suco ou bebida.</p></li>
+        <li><b>2</b><h3>Deixe do seu jeito</h3><p>Sem tomate? Ovo a mais? Você vê o lanche se montando na tela.</p></li>
+        <li><b>3</b><h3>Mande no WhatsApp</h3><p>O pedido vai prontinho, com endereço, pagamento e o total.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <section class="cardapio" id="cardapio">
+      <div class="card-topo">
+        <h2 class="titulo">Card<span>ápio</span></h2>
+        <label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="busca" type="search" placeholder="Procurar: bacon, frango, cupuaçu…" aria-label="Procurar no cardápio"></label>
+      </div>
+      <nav class="abas" id="abas" aria-label="Categorias do cardápio"></nav>
+      <div id="secoes"></div>
+      <p class="vazio" id="vazio" hidden>Nada com esse nome. Tente “bacon”, “frango” ou “dog”.</p>
+    </section>
+
+    <!-- ============ BALCÃO ============ -->
+    <section class="balcao" id="salao">
+      <div class="balcao-txt">
+        <h2 class="titulo">Feito na hora, <span>embrulhado quentinho</span></h2>
+        <p>Pão na chapa, batata palha por cima e aquele milho que não pode faltar. Pede pra levar, pede no delivery ou senta com a galera no salão.</p>
+        <ul class="selos">
+          <li><b>Salão</b><span>mesas para a família e a galera</span></li>
+          <li><b>Delivery</b><span>taxa combinada pelo seu endereço</span></li>
+          <li><b>Cerveja</b><span>gelada, a partir de R$ 4,99</span></li>
+        </ul>
+      </div>
+      <div class="fotos">
+        <figure class="f1"><img src="img/balcao-lanches.webp" alt="Lanches embrulhados em cestas coloridas, prontos para sair" loading="lazy" width="512" height="640"></figure>
+        <figure class="f2"><img src="img/dog-real.webp" alt="Hot dog com milho e batata palha" loading="lazy" width="512" height="640"></figure>
+        <figure class="f3"><img src="img/dog-bacon.webp" alt="Dog com bacon em cubos e batata palha" loading="lazy" width="472" height="257"></figure>
+      </div>
+    </section>
+
+    <!-- ============ ONDE FICA ============ -->
+    <section class="onde" id="onde">
+      <div class="onde-card">
+        <figure class="fachada"><img src="img/fachada.webp" alt="Fachada iluminada da Deusinha Lanches, hoje D'Burguer, com o salão de mesas" loading="lazy" width="361" height="277"><figcaption>A fachada ainda diz <b>Deusinha Lanches</b>. É aqui mesmo.</figcaption></figure>
+        <div class="onde-info">
+          <h2 class="titulo">Onde <span>fica</span></h2>
+          <p class="end" id="endereco"></p>
+          <table class="horas" id="horas" aria-label="Horário de funcionamento"></table>
+          <div class="onde-btns">
+            <a class="btn btn-rosa" id="comoChegar" target="_blank" rel="noopener">Como chegar</a>
+            <a class="btn btn-linha" id="avaliar" target="_blank" rel="noopener">⭐ Avaliar no Google</a>
+          </div>
+        </div>
+      </div>
+      <div class="mapa"><iframe id="mapa" title="Mapa da D'Burguer no Sol Nascente" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </section>
+
+    <!-- ============ DÚVIDAS ============ -->
+    <section class="faq">
+      <h2 class="titulo">Dúvidas <span>rápidas</span></h2>
+      <div id="faq"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rod-marca"><span class="marca-d" data-logo></span><div><b>BURGUER</b><i>A sua melhor escolha!</i></div></div>
+    <p>D'Burguer, a antiga Deusinha Lanches · Sol Nascente, Ceilândia/DF</p>
+    <p class="rod-links"><a data-zap href="#">WhatsApp</a> · <a id="insta" target="_blank" rel="noopener">Instagram</a> · <a href="#cardapio">Cardápio</a></p>
+  </footer>
+
+  <!-- barra da sacola (celular) -->
+  <button class="barra-sacola" id="barraSacola" hidden>
+    <span class="bs-qtd" id="bsQtd">0</span><span>Ver sacola</span><b id="bsTotal">R$ 0,00</b>
+  </button>
+
+  <!-- ============ FICHA DO ITEM ============ -->
+  <dialog class="ficha" id="ficha" aria-labelledby="fNome">
+    <form method="dialog" class="ficha-in" id="fichaForm">
+      <button class="fechar" value="x" aria-label="Fechar">✕</button>
+      <div class="ficha-vis" id="fVis"></div>
+      <div class="ficha-corpo">
+        <small class="f-cat" id="fCat"></small>
+        <h3 id="fNome"></h3>
+        <p class="f-desc" id="fDesc"></p>
+        <div id="fOpcoes"></div>
+        <label class="obs"><span>Alguma observação?</span><textarea id="fObs" rows="2" maxlength="140" placeholder="Ex.: carne bem passada, sem cebola no vinagrete…"></textarea></label>
+      </div>
+      <div class="ficha-pe">
+        <div class="stepper" aria-label="Quantidade"><button type="button" data-q="-1" aria-label="Menos">−</button><output id="fQtd">1</output><button type="button" data-q="1" aria-label="Mais">+</button></div>
+        <button type="button" class="btn btn-rosa btn-add" id="fAdd">Adicionar · <span id="fTotal"></span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ SACOLA ============ -->
+  <dialog class="sacola" id="sacola" aria-labelledby="sTit">
+    <div class="sacola-in">
+      <header><h3 id="sTit">Sua sacola</h3><button class="fechar" id="fecharSacola" aria-label="Fechar">✕</button></header>
+      <div class="s-corpo">
+        <ul class="s-itens" id="sItens"></ul>
+        <div class="s-vazia" id="sVazia"><p>Sua sacola está vazia.</p><button class="btn btn-rosa" id="irCardapio">Ver o cardápio</button></div>
+        <div class="upsell" id="upsell" hidden><p>Faltou a bebida? 🥤</p><div id="upsellItens"></div></div>
+
+        <form class="s-form" id="sForm" novalidate>
+          <fieldset class="tipo">
+            <legend>Como você quer?</legend>
+            <label><input type="radio" name="tipo" value="entrega" checked><span>🛵 Entrega</span></label>
+            <label><input type="radio" name="tipo" value="retirada"><span>🥡 Vou buscar</span></label>
+            <label><input type="radio" name="tipo" value="salao"><span>🍽️ Comer aí</span></label>
+          </fieldset>
+          <label class="campo"><span>Seu nome</span><input id="cNome" autocomplete="given-name" maxlength="40" required placeholder="Como te chamamos?"></label>
+          <div id="blocoEntrega">
+            <label class="campo" id="campoRegiao" hidden><span>Região</span><select id="cRegiao"></select></label>
+            <label class="campo"><span>Endereço</span><input id="cEnd" autocomplete="street-address" maxlength="120" placeholder="Quadra, conjunto, casa / chácara"></label>
+            <label class="campo"><span>Ponto de referência</span><input id="cRef" maxlength="80" placeholder="Ex.: perto da igreja, portão azul"></label>
+          </div>
+          <label class="campo" id="campoMesa" hidden><span>Mesa <small>(opcional)</small></span><input id="cMesa" maxlength="6" inputmode="numeric" placeholder="Nº da mesa"></label>
+          <fieldset class="pagto">
+            <legend>Pagamento</legend>
+            <div id="pagtos"></div>
+          </fieldset>
+          <label class="campo" id="campoTroco" hidden><span>Troco para quanto?</span><input id="cTroco" inputmode="decimal" maxlength="8" placeholder="Ex.: 50 (deixe vazio se não precisar)"></label>
+        </form>
+      </div>
+      <footer class="s-pe" id="sPe">
+        <div class="s-linhas"><span>Subtotal</span><b id="sSub"></b></div>
+        <div class="s-linhas" id="linhaTaxa"><span>Entrega</span><b id="sTaxa">a combinar</b></div>
+        <div class="s-linhas s-total"><span>Total</span><b id="sTotal"></b></div>
+        <p class="aviso" id="avisoFechado" hidden></p>
+        <button class="btn btn-zap" id="enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Enviar pedido no WhatsApp</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- ============ DEMONSTRAÇÃO ============ -->
+  <dialog class="demo" id="demo">
+    <p class="demo-tag">Modo apresentação</p>
+    <h3>No ar, este botão abre o WhatsApp da D'Burguer já com a mensagem:</h3>
+    <pre id="demoMsg"></pre>
+    <div class="demo-btns"><button class="btn btn-linha" id="demoFechar">Voltar</button><a class="btn btn-zap" id="demoAbrir" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/dados.js?v=11"></script>
+  <script src="js/lanche.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
+</body>
+</html>

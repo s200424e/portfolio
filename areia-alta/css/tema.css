@@ -1,0 +1,53 @@
+/* =========================================================
+   AREIA ALTA · arena fictícia (projeto conceito)
+   Céu azul, areia, bola amarela e azul-marinho.
+   Anton (títulos) + Manrope (texto)
+   ========================================================= */
+:root {
+  --amarelo: #4DB3FF;          /* destaque principal: azul do céu (nome herdado do modelo) */
+  --amarelo-claro: #D6EEFF;
+  --laranja: #FFD23F;          /* bola amarela */
+  --laranja-forte: #FFB400;
+  --vermelho: #FF7A1A;
+  --grad: linear-gradient(95deg, #FF7A1A 0%, #FFA41F 50%, #FFC629 100%);
+  --preto: #0A2540;            /* azul-marinho */
+  --preto-2: #12304F;
+  --areia: #FFF4DF;
+  --areia-2: #F5E2BE;
+  --branco: #FFFDF8;
+  --tinta: #0A2540;
+  --cinza: #56677A;
+  --titulo: "Anton", "Bebas Neue", Impact, sans-serif;
+  --texto: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Títulos: Anton é mais larga que a Six Caps do modelo */
+.titulo, .hero-titulo, .mod-nome, .dia b, .col h4, .faixa span, .calc-valor, .placar-num, .destaque h3, .levar h3,
+.final-gigante, .quiz-pergunta h3, .quiz-resultado h3, .folha h2, .turmas-vazio b, .lance-passos b,
+.quadro.semana-toda .quadro-topo::before { font-weight: 400; letter-spacing: 0; }
+.titulo { font-size: clamp(42px, 8.4vw, 96px); line-height: .95; }
+.hero-titulo { font-size: clamp(54px, 12vw, 104px); line-height: .92; }
+.mod-nome { font-size: clamp(46px, 7vw, 74px); }
+.dia b { font-size: 19px; }
+.col h4 { font-size: 30px; }
+.faixa span { font-size: clamp(30px, 4.6vw, 50px); }
+.calc-valor { font-size: clamp(100px, 21vw, 150px); }
+.placar-num { font-size: clamp(48px, 6.3vw, 76px); }
+.destaque h3, .levar h3 { font-size: 30px; }
+.final-gigante { font-size: clamp(72px, 17vw, 220px); line-height: .9; }
+.quiz-pergunta h3 { font-size: clamp(32px, 5.2vw, 48px); }
+.quiz-resultado h3 { font-size: clamp(42px, 7.6vw, 70px); }
+.folha h2 { font-size: 42px; }
+.turmas-vazio b { font-size: 32px; }
+.lance-passos b { font-size: 28px; }
+.lance-cabeca .titulo { font-size: clamp(40px, 7vw, 86px); }
+.quadro.semana-toda .quadro-topo::before { font-size: 44px; }
+
+/* Abertura e marca: monograma AA quadrado (viewBox 550×530) */
+.abertura-anel { transform-origin: 275px 265px; stroke-width: 40; }
+.abertura-gr { transform-origin: 275px 258px; }
+.abertura-marca span { letter-spacing: .32em; }
+.hero-titulo em { color: var(--preto); }
+
+/* Topo rolado: azul translúcido */
+.topo.rolou { background: rgba(77, 179, 255, .9); }

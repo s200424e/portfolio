@@ -1,0 +1,15 @@
+/* Identidade do cliente no modelo 4: cores e fontes.
+   Papéis: --destaque (trilha, horário escolhido), --sol (grifo e detalhes do convite), --cta (botões),
+   --tinta (texto, convite e blocos escuros), --papel (fundo).
+   Exemplo: Areia Alta (arena fictícia) na paleta "pôr do sol": ameixa, creme, coral e damasco. */
+:root {
+  --destaque: #FF6B4A;
+  --destaque-claro: #FFE1D6;
+  --sol: #FFC94D;
+  --cta: #FF5A5F;
+  --grad: linear-gradient(100deg, #FF7A45 0%, #FF4F6D 100%);
+  --tinta: #2A1240;
+  --papel: #FFF5EA;
+  --titulo: "Fraunces", Georgia, serif;
+  --texto: "Manrope", system-ui, sans-serif;
+}

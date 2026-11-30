@@ -1,0 +1,19 @@
+/* Gerado por scripts/preparar_aluno.py a partir do css/tema.css. Não edite à mão: rode o script de novo. */
+:root {
+  --amarelo: #4DB3FF;          /* destaque principal: azul do céu (nome herdado do modelo) */
+  --amarelo-claro: #D6EEFF;
+  --laranja: #FFD23F;          /* bola amarela */
+  --laranja-forte: #FFB400;
+  --vermelho: #FF7A1A;
+  --grad: linear-gradient(95deg, #FF7A1A 0%, #FFA41F 50%, #FFC629 100%);
+  --preto: #0A2540;            /* azul-marinho */
+  --preto-2: #12304F;
+  --areia: #FFF4DF;
+  --areia-2: #F5E2BE;
+  --branco: #FFFDF8;
+  --tinta: #0A2540;
+  --cinza: #56677A;
+  --titulo: "Anton", "Bebas Neue", Impact, sans-serif;
+  --texto: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root { --escala-titulo: .62; --peso-titulo: 800; } /* fonte de título mais larga que a Six Caps */

@@ -1,0 +1,161 @@
+/* =========================================================
+   UP FUTEVÔLEI · identidade dos cartazes do Instagram
+   Preto, rosa do logo (#B83B7A), rosa-vermelho dos cartazes (#E5375B),
+   papel rasgado (#EFEDE7) e setas de spray.
+   Fira Sans Condensed (títulos "HORÁRIOS"/"VALORES") + Permanent Marker (pincel do "CARNINHA")
+   ========================================================= */
+:root {
+  --amarelo: #E5375B;          /* destaque principal (nome herdado do modelo) */
+  --amarelo-claro: #F6F4EF;
+  --laranja: #B83B7A;
+  --laranja-forte: #B83B7A;
+  --vermelho: #E5375B;
+  --grad: linear-gradient(95deg, #B83B7A 0%, #D2365F 55%, #E5375B 100%);
+  --preto: #0D0D0F;
+  --preto-2: #17171A;
+  --areia: #EFEDE7;
+  --areia-2: #DCD8CF;
+  --branco: #FFFDF9;
+  --cinza: #5E5856;
+  --titulo: "Fira Sans Condensed", "Arial Narrow", sans-serif;
+  --texto: "Fira Sans", system-ui, sans-serif;
+  --pincel: "Permanent Marker", cursive;
+}
+body { background: var(--preto); }
+:focus-visible { outline-color: var(--vermelho); }
+
+/* Títulos: fonte larga pede tamanhos menores que a Six Caps do modelo */
+.titulo, .hero-titulo, .mod-nome, .dia b, .col h4, .faixa span, .calc-valor, .placar-num, .destaque h3, .levar h3,
+.final-gigante, .quiz-pergunta h3, .quiz-resultado h3, .folha h2, .turmas-vazio b, .lance-passos b,
+.quadro.semana-toda .quadro-topo::before { font-weight: 800; letter-spacing: -.01em; }
+.titulo { font-size: clamp(42px, 8.4vw, 96px); line-height: .92; }
+.hero-titulo { font-size: clamp(56px, 12.5vw, 128px); line-height: .9; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+.hero-titulo em { color: var(--vermelho); font-family: var(--pincel); font-weight: 400; text-transform: none; transform: rotate(-4deg); margin-left: .05em; letter-spacing: 0; }
+.mod-nome { font-size: clamp(48px, 7vw, 76px); }
+.dia b { font-size: 19px; }
+.col h4 { font-size: 30px; }
+.faixa span { font-size: clamp(30px, 4.6vw, 50px); }
+.calc-valor { font-size: clamp(110px, 22vw, 160px); }
+.placar-num { font-size: clamp(50px, 6.5vw, 78px); }
+.destaque h3, .levar h3 { font-size: 30px; }
+.final-gigante { font-size: clamp(76px, 18vw, 230px); line-height: .88; }
+.quiz-pergunta h3 { font-size: clamp(34px, 5.4vw, 50px); }
+.quiz-resultado h3 { font-size: clamp(44px, 8vw, 72px); }
+.folha h2 { font-size: 42px; }
+.turmas-vazio b { font-size: 32px; }
+.lance-passos b { font-size: 28px; }
+.lance-cabeca .titulo { font-size: clamp(40px, 7vw, 86px); }
+.quadro.semana-toda .quadro-topo::before { font-size: 44px; }
+
+/* Abertura: escudo rosa sobre preto */
+.abertura { background: var(--preto); }
+.abertura-marca svg { width: 116px; height: 133px; }
+.abertura-gr { fill: var(--laranja); transform-origin: 620px 710px; animation-delay: .15s; }
+.abertura-marca span { color: #fff; letter-spacing: .35em; }
+
+/* Topo sempre escuro */
+.topo { color: #fff; }
+.topo.rolou, .topo.escuro.rolou { background: rgba(13, 13, 15, .86); color: #fff; }
+.marca-simbolo { color: var(--laranja); }
+.topo .btn-preto, .topo.escuro.rolou .btn-preto { background: var(--grad); color: #fff; }
+
+/* Hero: foto da turma, FUTEVÔLEI gigante e spray */
+.hero { background: var(--preto); color: #fff; isolation: isolate; }
+.hero-foto { position: absolute; inset: 0; z-index: -2; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: .5; filter: saturate(1.1) contrast(1.05); }
+.hero-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 13, 15, .55) 0%, rgba(13, 13, 15, .35) 35%, rgba(13, 13, 15, .92) 78%, #0D0D0F 100%), radial-gradient(60% 50% at 80% 30%, rgba(229, 55, 91, .25), transparent 70%); }
+.hero-fundo-texto {
+  position: absolute; z-index: -1; left: 50%; top: 48%; transform: translate(-50%, -50%); margin: 0; pointer-events: none;
+  font-family: var(--titulo); font-weight: 900; font-size: clamp(120px, 30vw, 420px); line-height: 1; letter-spacing: -.02em;
+  color: rgba(229, 55, 91, .16); filter: blur(3px); white-space: nowrap;
+}
+.spray { position: absolute; inset: -6% -4%; z-index: -1; pointer-events: none; opacity: .9; }
+.spray svg { width: 100%; height: 100%; }
+.selo-local { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .16); }
+.hero-lead { color: rgba(255, 253, 249, .85); }
+.hero-lead strong { color: #fff; }
+.hero .btn-preto { background: var(--grad); color: #fff; box-shadow: 0 16px 34px -14px rgba(229, 55, 91, .8); }
+.hero .btn-contorno { color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7); }
+.hero .btn-contorno:hover { background: #fff; color: var(--preto); }
+.hoje-chip { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(6px); }
+.hoje-chip svg, .hoje-chip b { color: var(--vermelho); }
+.story { box-shadow: 0 40px 80px -30px rgba(229, 55, 91, .55), 0 0 0 6px rgba(255, 255, 255, .12); }
+.story-avatar, .vidro-avatar { background: #000; color: var(--laranja); }
+.bola-orbita { filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .6)); }
+
+/* Faixa rosa, como o spray dos cartazes */
+.faixa { background: var(--vermelho); color: var(--preto); }
+.faixa i { color: #fff; }
+
+/* Papel rasgado: dentes pretos no topo das seções claras e rosa */
+.areia::after, .amarelo::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 22px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V8L191 14L183 9L172 18L161 10L151 15L140 7L129 16L117 9L105 19L95 11L83 15L71 8L60 17L48 10L37 14L25 7L14 16L0 10Z' fill='%230D0D0F'/%3E%3C/svg%3E") repeat-x 0 0 / 200px 22px;
+}
+.areia::before { background-image: radial-gradient(rgba(0, 0, 0, .18) 1px, transparent 1.3px), radial-gradient(rgba(0, 0, 0, .1) 1px, transparent 1.3px); }
+
+/* Botões claros com texto branco */
+.btn-amarelo { color: #fff; }
+.btn-amarelo:hover { filter: brightness(1.08); }
+
+/* Quadro de horários = cartaz de papel, com pílulas rosa e pretas */
+.quadro { background: var(--areia); }
+.quadro-pincel { width: 40%; right: -4%; bottom: -6%; opacity: .1; }
+.quadro-pincel svg { filter: none; transform: rotate(-10deg); }
+.dia { background: rgba(0, 0, 0, .06); }
+.dia[aria-selected="true"] { background: var(--preto); color: #fff; }
+.dia[aria-selected="true"] small { color: var(--vermelho); }
+.turma-hora { background: var(--vermelho); box-shadow: 0 6px 14px -8px rgba(229, 55, 91, .9); }
+.turma-nivel { background: var(--preto); box-shadow: none; }
+.turma-btn { background: var(--laranja); color: #fff; }
+.turma-tag { color: var(--vermelho); }
+.col { background: rgba(0, 0, 0, .05); }
+.col.hoje { background: var(--preto); color: #fff; }
+.cel, .cel.m-futevolei { background: var(--preto); box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .8); }
+.cel b { color: var(--vermelho); }
+.col.hoje .cel { background: var(--vermelho); }
+.col.hoje .cel b { color: #fff; }
+
+/* Planos */
+.calc { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 40px 80px -40px rgba(229, 55, 91, .5); }
+.seg button[aria-checked="true"] { color: #fff; }
+.plano.ativo { background: rgba(229, 55, 91, .12); }
+
+/* Quiz em seção rosa */
+.amarelo { background: var(--vermelho); color: #fff; }
+.amarelo .titulo { color: #fff; }
+.amarelo .sub { color: rgba(255, 255, 255, .85); }
+.amarelo .sobretitulo { background: var(--preto); color: #fff; }
+.amarelo .pincelada { opacity: .5; }
+.quiz { box-shadow: 0 40px 80px -40px rgba(60, 0, 20, .8); color: var(--tinta); }
+.quiz-op:hover { border-color: var(--vermelho); }
+
+/* Cena da bola: noite na quadra, como a foto da turma */
+.lance { background: radial-gradient(70% 60% at 75% 0%, rgba(229, 55, 91, .25), transparent 70%), linear-gradient(180deg, #121214 0%, #1B1719 100%); color: #fff; }
+.lance-ceu { background: radial-gradient(40% 30% at 20% 10%, rgba(255, 255, 255, .08), transparent 70%); }
+.lance .titulo { color: #fff; }
+.lance .sobretitulo { background: var(--vermelho); color: #fff; }
+.lance-rede rect { fill: #fff; }
+.lance-rede rect + rect { fill: var(--vermelho); }
+.lance-chao { background: #D9B77C; box-shadow: inset 0 10px 0 rgba(255, 255, 255, .25); }
+.lance-sombra { fill: rgba(0, 0, 0, .45); }
+.lance-passos li { background: var(--areia); color: var(--tinta); }
+.lance-passos h3 { color: var(--vermelho); }
+.lance-passos p { color: #3b3533; }
+
+/* Instagram */
+.insta { background: radial-gradient(120% 80% at 50% 0%, #2A0714 0%, #0D0D0F 60%); }
+.bokeh .b1 { background: #B83B7A; }
+.bokeh .b2 { background: #E5375B; }
+.bokeh .b3 { background: #7A1F4B; }
+.vidro { box-shadow: inset 0 1px 1px rgba(255, 255, 255, .25), 0 30px 70px -15px rgba(229, 55, 91, .5), 0 0 90px rgba(184, 59, 122, .2); }
+.vidro-anel { background: var(--grad); box-shadow: 0 0 24px rgba(229, 55, 91, .5); }
+
+/* Perguntas */
+.faq summary::after { color: #fff; background: var(--vermelho); }
+.faq details[open] summary::after { background: var(--preto); }
+
+/* Rodapé e folha */
+.rodape-marca { color: var(--laranja); width: 50px; height: 58px; }
+.chip[aria-pressed="true"] { color: #fff; }
+.barra-insta { color: var(--vermelho); }

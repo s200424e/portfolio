@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartão de Perfil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fundo: luzes desfocadas (bokeh) + imagem opcional assets/mao.png -->
+  <div class="bokeh" aria-hidden="true">
+    <span class="b b1"></span>
+    <span class="b b2"></span>
+    <span class="b b3"></span>
+    <span class="b b4"></span>
+  </div>
+  <div class="mao" aria-hidden="true"></div>
+
+  <main class="palco">
+    <!-- Camada 1: flutuação lenta contínua -->
+    <div class="flutuacao" id="flutuacao">
+      <!-- Camada 2: animação de entrada (sobe, esmaece, perde o blur) -->
+      <div class="entrada" id="entrada">
+        <!-- Camada 3: cartão de vidro com inclinação 3D que segue o mouse -->
+        <article class="cartao" id="cartao" aria-labelledby="usuario">
+          <div class="reflexo" aria-hidden="true"></div>
+
+          <button class="fechar" id="btn-fechar" type="button" aria-label="Fechar cartão">✕</button>
+
+          <div class="conteudo">
+            <header class="topo">
+              <div class="avatar">
+                <div class="anel">
+                  <img id="foto" src="assets/foto.jpg" alt="Foto de perfil">
+                  <!-- Placeholder mostrado se assets/foto.jpg não existir -->
+                  <div class="foto-placeholder" id="placeholder" hidden></div>
+                </div>
+              </div>
+
+              <div class="topo-direita">
+                <h1 class="usuario" id="usuario"></h1>
+                <ul class="estatisticas">
+                  <li><strong id="stat-postagens">0</strong><span>postagens</span></li>
+                  <li><strong id="stat-seguidores">0</strong><span>seguidores</span></li>
+                  <li><strong id="stat-seguindo">0</strong><span>seguindo</span></li>
+                </ul>
+              </div>
+            </header>
+
+            <p class="categoria" id="categoria"></p>
+
+            <div class="bio" id="bio"></div>
+            <button class="ver-traducao" type="button">Ver tradução</button>
+
+            <a class="link" id="link" href="#" target="_blank" rel="noopener noreferrer">
+              <span class="icone" id="icone-link"></span>
+              <span id="link-texto"></span>
+            </a>
+
+            <div class="chips" id="chips"></div>
+
+            <div class="acoes">
+              <button class="btn btn-seguir" id="btn-seguir" type="button" aria-pressed="false">Seguir</button>
+              <button class="btn btn-vidro" type="button">Enviar mensagem</button>
+              <button class="btn btn-vidro" type="button">Contato</button>
+              <button class="btn btn-icone" type="button" aria-label="Adicionar contato" title="Adicionar contato">
+                <span class="icone" id="icone-pessoa"></span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Aparece quando o cartão é fechado com o X -->
+    <button class="mostrar" id="btn-mostrar" type="button" hidden>Mostrar cartão</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

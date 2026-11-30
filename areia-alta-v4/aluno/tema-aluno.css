@@ -1,0 +1,14 @@
+/* Gerado por scripts/preparar_aluno.py a partir do css/tema.css. Não edite à mão: rode o script de novo. */
+:root {
+  --destaque: #FF6B4A;
+  --destaque-claro: #FFE1D6;
+  --sol: #FFC94D;
+  --cta: #FF5A5F;
+  --grad: linear-gradient(100deg, #FF7A45 0%, #FF4F6D 100%);
+  --tinta: #2A1240;
+  --papel: #FFF5EA;
+  --titulo: "Fraunces", Georgia, serif;
+  --texto: "Manrope", system-ui, sans-serif;
+}
+:root { --amarelo: #FFC94D; --amarelo-claro: #FFE1D6; --preto: #2A1240; --tinta: #2A1240; --laranja: #FF6B4A; --laranja-forte: #FF6B4A; --vermelho: #FF5A5F; --areia: #FFF5EA; } /* nomes dos modelos 4/5 traduzidos */
+:root { --escala-titulo: .62; --peso-titulo: 800; } /* fonte de título mais larga que a Six Caps */

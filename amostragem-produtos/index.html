@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine em arco — demo</title>
+<style>
+  :root {
+    --creme: #fdf1e6;
+    --vinho: #7a2230;
+    --laranja: #e8501e;
+    --tinta: #2a1a14;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--creme); color: var(--tinta); font-family: Georgia, "Times New Roman", serif; }
+
+  /* ---------- A VITRINE ---------- */
+  .vitrine {
+    position: relative; height: 100vh; overflow: hidden; isolation: isolate;
+    --giro: 0deg;            /* o selo gira junto com o carrossel */
+    --arco-angulo: 10deg;    /* inclinação da fileira de produtos */
+    --arco-topo: 55%;
+    --item-w: 200px; --item-h: 320px; --arco-h: 560px;
+    --px: 0; --py: 0;        /* parallax do mouse (-1..1) */
+  }
+  /* modo "página": a seção fica alta e o palco gruda; o scroll normal move o carrossel */
+  body.modo-pagina .vitrine { height: 400vh; overflow: visible; }
+  body.modo-pagina .palco { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .palco { position: relative; height: 100%; }
+
+  .forma {
+    position: absolute; left: 50%; bottom: 0; z-index: 1; pointer-events: none;
+    width: clamp(720px, 80vw, 9999px); aspect-ratio: 1407 / 601;
+    translate: calc(-50% + var(--px) * -14px) calc(max(0px, var(--py) * -10px));
+    background: var(--vinho); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .selo {
+    position: absolute; left: 50%; top: 18%; width: min(64vw, 760px); aspect-ratio: 1; z-index: 1;
+    translate: calc(-50% + var(--px) * -10px) calc(var(--py) * -8px);
+    rotate: var(--giro); pointer-events: none; color: #f4c9a8; opacity: .9;
+  }
+  .selo text { font: 600 58px Georgia, serif; letter-spacing: 14px; fill: currentColor; }
+
+  .alca {                                   /* área que recebe roda e arrasto */
+    position: absolute; inset: 0; z-index: 2; overflow: hidden;
+    cursor: grab; touch-action: none;
+  }
+  body.modo-pagina .alca { cursor: default; touch-action: auto; }
+  .alca:active { cursor: grabbing; }
+  .arco {
+    position: absolute; left: 50%; top: var(--arco-topo); width: 100vw; height: var(--arco-h);
+    transform: translate(-50%, -50%) rotate(var(--arco-angulo));
+  }
+  .item {
+    position: absolute; left: 0; top: 50%; width: var(--item-w); height: var(--item-h);
+    margin-top: calc(var(--item-h) / -2); opacity: 0;
+    will-change: transform, opacity, filter; text-decoration: none;
+  }
+  .item canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .topo {
+    position: absolute; top: 22px; left: 0; right: 0; z-index: 4; text-align: center;
+    font-size: 28px; letter-spacing: .08em; color: var(--laranja); pointer-events: none;
+  }
+  .topo small { display: block; font-size: 13px; letter-spacing: .3em; color: var(--tinta); opacity: .6; }
+  .dica {
+    position: absolute; bottom: 30px; left: 0; right: 0; z-index: 4; text-align: center; pointer-events: none;
+    color: #fff; font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+  }
+  .modos {
+    position: fixed; top: 16px; right: 16px; z-index: 10; display: flex; gap: 6px;
+    font: 12px system-ui, sans-serif;
+  }
+  .modos a { padding: 6px 10px; border-radius: 99px; border: 1px solid var(--tinta); color: var(--tinta); text-decoration: none; }
+  .modos a.ativo { background: var(--tinta); color: var(--creme); }
+  .nome {
+    position: absolute; left: 0; right: 0; bottom: 64px; z-index: 4; text-align: center; pointer-events: none;
+    color: #fff; font-size: clamp(22px, 3vw, 34px); font-style: italic; transition: opacity .25s;
+  }
+  .depois { padding: 20vh 8vw; font-size: 20px; line-height: 1.6; }
+  @media (max-width: 600px) {
+    .topo { top: 58px; }
+    .forma { width: 120vw; }
+  }
+  body:not(.modo-pagina) .depois { display: none; }
+</style>
+</head>
+<body>
+
+<nav class="modos">
+  <a href="?" id="m-roda">Modo roda</a>
+  <a href="?modo=pagina" id="m-pagina">Modo página</a>
+</nav>
+
+<section class="vitrine" id="vitrine">
+  <div class="palco">
+    <div class="forma" aria-hidden="true"></div>
+    <svg class="selo" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs><path id="circulo" d="M500,500 m-420,0 a420,420 0 1,1 840,0 a420,420 0 1,1 -840,0"/></defs>
+      <text><textPath href="#circulo">FEITO À MÃO • RECEITAS DA FAZENDA • FEITO À MÃO • RECEITAS DA FAZENDA •</textPath></text>
+    </svg>
+
+    <div class="topo">Pomar da Serra<small>CONSERVAS ARTESANAIS</small></div>
+
+    <div class="alca" id="alca">
+      <div class="arco"><div class="trilho" id="trilho"></div></div>
+    </div>
+
+    <p class="nome" id="nome"></p>
+    <p class="dica">Role para descobrir</p>
+  </div>
+</section>
+
+<section class="depois">
+  <p>Fim da vitrine. No modo página, o carrossel anda enquanto a seção alta passa, e depois a página continua normalmente.</p>
+</section>
+
+<script>
+(() => {
+  // ---------------- PRODUTOS (troque pelos do cliente) ----------------
+  // vidro = cor do conteúdo; rotulo = cor do rótulo; texto = cor das letras.
+  const PRODUTOS = [
+    { nome: 'Laranja',      vidro: '#f08a1c', rotulo: '#f6e3c2', texto: '#c4410f', link: '#' },
+    { nome: 'Figo',         vidro: '#5b2340', rotulo: '#e9c3d6', texto: '#5b2340', link: '#' },
+    { nome: 'Limão',        vidro: '#e6c93a', rotulo: '#20573f', texto: '#f3e7a0', link: '#' },
+    { nome: 'Morango',      vidro: '#b3172c', rotulo: '#fbd6d0', texto: '#a3132a', link: '#' },
+    { nome: 'Manjericão',   vidro: '#3f6b26', rotulo: '#efe8c8', texto: '#3f6b26', link: '#' },
+    { nome: 'Pêssego',      vidro: '#f2a65a', rotulo: '#6a2c70', texto: '#ffd9b0', link: '#' },
+    { nome: 'Tomate Seco',  vidro: '#9e2a17', rotulo: '#f2c14e', texto: '#7c1d0f', link: '#' },
+    { nome: 'Amora',        vidro: '#2e1838', rotulo: '#b9d3ee', texto: '#2e1838', link: '#' },
+  ];
+  const MIN_ITENS = 8;   // o loop precisa de itens suficientes para cobrir a tela; repete a lista se faltar
+
+  // ---------------- AJUSTES (valores do site original) ----------------
+  const CFG = {
+    roda: 1.15,          // px de deslocamento por unidade de deltaY da roda
+    arrasto: 1.5,        // multiplicador do arrasto
+    arremesso: 190,      // força do "arremesso" ao soltar
+    seguir: 2.3,         // velocidade com que o carrossel alcança o alvo (por segundo)
+    seguirArrastando: 11,
+    escalaMin: 0.55,     // produtos nas pontas
+    escalaMax: 1.35,     // produto no centro
+    brilhoMin: 0.7, brilhoMax: 1.1,
+    desfoqueMax: 4,      // px de blur nas pontas
+    balanco: 18,         // graus de "balanço" enquanto anda
+    giroRotulo: 38,      // quanto o rótulo gira com a velocidade
+    giroSelo: -0.012,    // graus de giro do selo por px de deslocamento
+    paginaFator: 1.6,    // modo página: px de carrossel por px de scroll
+  };
+  const ALTURAS = [-.053, .043, -.024, .057, -.048, .029, -.038, .053]; // desencontro vertical
+  const PROPORCAO = 1013 / 630;
+  const VEL_REF = 2400;
+
+  const modoPagina = new URLSearchParams(location.search).get('modo') === 'pagina';
+  document.body.classList.toggle('modo-pagina', modoPagina);
+  document.getElementById(modoPagina ? 'm-pagina' : 'm-roda').classList.add('ativo');
+
+  const raiz = document.getElementById('vitrine');
+  const alca = document.getElementById('alca');
+  const trilho = document.getElementById('trilho');
+  const nomeEl = document.getElementById('nome');
+  const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouseFino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+
+  const lista = Array.from({ length: Math.max(MIN_ITENS, PRODUTOS.length) }, (_, i) => PRODUTOS[i % PRODUTOS.length]);
+
+  // ---------------- Desenho dos potes (canvas 2D, sem imagens) ----------------
+  // O rótulo é uma textura que dá a volta no pote; um trecho fica sem rótulo (vidro aparecendo).
+  const FOLGA = 0.09;
+  function texturaRotulo(p) {
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 300;
+    const g = c.getContext('2d');
+    const larg = c.width * (1 - FOLGA);
+    g.fillStyle = p.rotulo; g.fillRect(0, 0, larg, c.height);
+    g.fillStyle = p.texto; g.globalAlpha = .18;
+    for (let x = 0; x < larg; x += 28) g.fillRect(x, 0, 10, 14), g.fillRect(x + 14, c.height - 14, 10, 14);
+    g.globalAlpha = 1;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'italic 700 82px Georgia, serif';
+    g.fillText(p.nome, larg / 2, c.height * .44, larg * .42);
+    g.font = '600 26px Georgia, serif';
+    g.fillText('POMAR DA SERRA', larg / 2, c.height * .76);
+    g.font = '600 22px Georgia, serif';
+    g.fillText('GELEIA EXTRA · 280 g', larg * .14, c.height * .5);
+    g.fillText('SEM CONSERVANTES', larg * .86, c.height * .5);
+    return c;
+  }
+
+  function desenharPote(g, w, h, p) {
+    g.clearRect(0, 0, w, h);
+    const corpoX = w * .06, corpoW = w * .88, corpoY = h * .17, corpoH = h * .8, r = w * .14;
+    // conteúdo + vidro
+    const vid = g.createLinearGradient(corpoX, 0, corpoX + corpoW, 0);
+    vid.addColorStop(0, shade(p.vidro, -.35)); vid.addColorStop(.35, p.vidro); vid.addColorStop(1, shade(p.vidro, -.45));
+    g.fillStyle = vid; roundRect(g, corpoX, corpoY, corpoW, corpoH, r); g.fill();
+    // ombro do vidro
+    g.fillStyle = 'rgba(255,255,255,.18)'; roundRect(g, corpoX, corpoY, corpoW, h * .07, r * .6); g.fill();
+    // tampa
+    const tampa = g.createLinearGradient(w * .1, 0, w * .9, 0);
+    tampa.addColorStop(0, '#6d6a66'); tampa.addColorStop(.3, '#e8e5df'); tampa.addColorStop(.55, '#a9a49d'); tampa.addColorStop(1, '#4a4743');
+    g.fillStyle = tampa; roundRect(g, w * .1, h * .02, w * .8, h * .16, w * .05); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.18)';
+    for (let i = 1; i < 6; i++) g.fillRect(w * .1, h * (.02 + i * .026), w * .8, 1.2 * dpr);
+    // reflexos do vidro
+    g.fillStyle = 'rgba(255,255,255,.55)'; roundRect(g, w * .14, h * .22, w * .05, h * .68, w * .025); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.22)'; roundRect(g, w * .8, h * .24, w * .025, h * .6, w * .012); g.fill();
+  }
+
+  // Envolve a textura num cilindro: cada coluna da tela pega a coluna da textura pelo arco-seno.
+  function desenharRotulo(g, w, h, tex, giro, buf) {
+    const x0 = w * .06 + w * .88 * .0575, lw = w * .88 * .885;   // rótulo um pouco mais estreito que o corpo
+    const y0 = h * .37, lh = h * .44;
+    const bw = Math.ceil(lw), bh = Math.ceil(lh);
+    if (buf.width !== bw || buf.height !== bh) { buf.width = bw; buf.height = bh; }
+    const b = buf.getContext('2d');
+    b.clearRect(0, 0, bw, bh);
+    const passo = Math.max(1, Math.round(dpr));
+    for (let x = 0; x < bw; x += passo) {
+      const xn = ((x + passo / 2) / bw) * 2 - 1;           // -1..1 na largura do pote
+      let u = 0.5 + Math.asin(Math.max(-1, Math.min(1, xn))) / (2 * Math.PI) + giro;
+      u -= Math.floor(u);
+      if (u >= 1 - FOLGA) continue;                         // trecho sem rótulo
+      b.drawImage(tex, Math.floor(u * tex.width), 0, 1, tex.height, x, 0, passo, bh);
+    }
+    // sombreamento cilíndrico (luz vindo da esquerda)
+    b.globalCompositeOperation = 'source-atop';
+    const s = b.createLinearGradient(0, 0, bw, 0);
+    s.addColorStop(0, 'rgba(0,0,0,.45)'); s.addColorStop(.22, 'rgba(255,255,255,.18)');
+    s.addColorStop(.5, 'rgba(0,0,0,0)'); s.addColorStop(.85, 'rgba(0,0,0,.25)'); s.addColorStop(1, 'rgba(0,0,0,.55)');
+    b.fillStyle = s; b.fillRect(0, 0, bw, bh);
+    b.globalCompositeOperation = 'source-over';
+    g.drawImage(buf, x0, y0);
+  }
+
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+  function shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16), f = c => Math.round(Math.max(0, Math.min(255, c + c * k)));
+    return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
+  }
+
+  // ---------------- Monta os itens ----------------
+  const mola = () => ({ v: 0, vel: 0 });
+  function atualizarMola(m, alvo, rigidez, dt) {
+    m.vel += ((alvo - m.v) * rigidez - m.vel * 9) * dt;
+    m.v += m.vel * dt;
+    if (Math.abs(m.vel) < .001 && Math.abs(alvo - m.v) < .001) { m.v = alvo; m.vel = 0; }
+  }
+
+  const itens = lista.map((p, i) => {
+    const a = document.createElement('a');
+    a.className = 'item'; a.href = p.link; a.setAttribute('aria-label', p.nome);
+    const base = document.createElement('canvas');
+    a.append(base); trilho.append(a);
+    const it = { p, el: a, cv: base, g: base.getContext('2d'), tex: texturaRotulo(p), buf: document.createElement('canvas'),
+      ultimoGiro: NaN, giro: mola(), balanco: mola(), giroHover: -1, sobre: false, atrasoEntrada: i * 60 };
+    a.addEventListener('pointerenter', () => { if (mouseFino) { it.sobre = true; if (it.giroHover < 0 && !arrastando) it.giroHover = performance.now(); } });
+    a.addEventListener('pointerleave', () => { it.sobre = false; });
+    return it;
+  });
+
+  // ---------------- Medidas ----------------
+  let W, VH, Z, N, u, R, F, J, angCos, angSin, cx, cy;
+  function medir() {
+    W = innerWidth; VH = innerHeight;
+    const cel = W <= 480, tab = !cel && W <= 1024;
+    Z = W / (cel || tab ? 3 : 4);
+    N = Z * (cel ? 1.15 : tab ? 1.265 : .92);                  // distância entre produtos
+    u = Z * (cel ? .73 : tab ? .7875 : .5358) * 1.15;          // largura do produto
+    R = u * PROPORCAO;
+    if (R > VH * .72) { R = VH * .72; u = R / PROPORCAO; }
+    F = lista.length * N;                                       // comprimento do loop
+    J = u * 2;
+    raiz.style.setProperty('--item-w', u + 'px');
+    raiz.style.setProperty('--item-h', R + 'px');
+    raiz.style.setProperty('--arco-h', Math.min(R * 1.35, VH * .95) + 'px');
+    if (W <= 1024) raiz.style.setProperty('--arco-topo', cel ? '45%' : '43%');
+    const ang = (parseFloat(getComputedStyle(raiz).getPropertyValue('--arco-angulo')) || 0) * Math.PI / 180;
+    angCos = Math.cos(ang); angSin = Math.sin(ang);
+    const rr = alca.getBoundingClientRect(), tr = trilho.parentElement.getBoundingClientRect();
+    cx = tr.left + tr.width / 2 - rr.left; cy = tr.top + tr.height / 2 - rr.top;
+    itens.forEach(it => {
+      it.cv.width = Math.round(u * 1.35 * dpr); it.cv.height = Math.round(R * 1.35 * dpr);
+      desenharPote(it.g, it.cv.width, it.cv.height, it.p);
+      it.potePronto = cloneCanvas(it.cv);
+      it.ultimoGiro = NaN;
+    });
+  }
+  function cloneCanvas(c) { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c, 0, 0); return k; }
+
+  // Posição de cada produto no loop infinito
+  const posX = (i, H) => { let x = (i * N + u / 2 + H + J) % F; if (x < 0) x += F; return x - J; };
+
+  // ---------------- Entrada: roda, arrasto, scroll ----------------
+  let alvo = 0, H = 0, vel = 0, arrastando = false;
+  let ptrId = -1, ptrDown = false, ptrX0 = 0, ptrUltX = 0, ptrUltT = 0, ptrVel = 0, arrastou = false;
+
+  if (!modoPagina) {
+    alca.addEventListener('wheel', e => {
+      e.preventDefault();                                       // a página não rola: a roda vira movimento lateral
+      const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      alvo -= d * CFG.roda;
+    }, { passive: false });
+
+    alca.addEventListener('pointerdown', e => { ptrDown = true; ptrId = e.pointerId; arrastando = false; arrastou = false; ptrX0 = ptrUltX = e.clientX; ptrVel = 0; ptrUltT = e.timeStamp; });
+    alca.addEventListener('pointermove', e => {
+      if (!ptrDown || e.pointerId !== ptrId) return;
+      if (!arrastando) {
+        if (Math.abs(e.clientX - ptrX0) <= 6) return;             // só vira arrasto depois de 6px
+        alca.setPointerCapture(e.pointerId); arrastando = arrastou = true;
+        ptrUltX = e.clientX; ptrUltT = e.timeStamp; return;
+      }
+      const dx = e.clientX - ptrUltX, dt = Math.max(1, e.timeStamp - ptrUltT);
+      ptrVel = ptrVel * .72 + (dx / dt) * .28;                    // px/ms suavizado
+      ptrUltX = e.clientX; ptrUltT = e.timeStamp;
+      alvo += dx * CFG.arrasto;
+    });
+    const soltar = e => {
+      if (ptrId !== -1 && e.pointerId !== ptrId) return;
+      if (arrastando) {
+        try { alca.releasePointerCapture(e.pointerId); } catch {}
+        alvo += Math.max(-3.5, Math.min(3.5, ptrVel)) * CFG.arrasto * CFG.arremesso;   // arremesso
+      }
+      ptrDown = false; arrastando = false; ptrId = -1; ptrVel = 0;
+    };
+    alca.addEventListener('pointerup', soltar);
+    alca.addEventListener('pointercancel', soltar);
+    alca.addEventListener('click', e => { if (arrastou) { e.preventDefault(); e.stopPropagation(); } }, true);
+  } else {
+    const lerScroll = () => {
+      const dentro = Math.max(0, Math.min(raiz.offsetHeight - innerHeight, scrollY - raiz.offsetTop));
+      alvo = -dentro * CFG.paginaFator;
+    };
+    addEventListener('scroll', lerScroll, { passive: true });
+    lerScroll(); H = alvo;
+  }
+
+  // parallax do mouse
+  let mx = 0, my = 0, temMouse = false, px = 0, py = 0, peso = 0;
+  raiz.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { temMouse = true; mx = e.clientX; my = e.clientY; } }, { passive: true });
+  raiz.addEventListener('pointerleave', () => { temMouse = false; });
+
+  // ---------------- Loop de animação ----------------
+  const inicio = performance.now();
+  let antes = inicio;
+  const easeOut = t => 1 - (1 - t) ** 3;
+
+  function quadro(agora) {
+    const dt = Math.min(1 / 30, Math.max(0, (agora - antes) / 1000)); antes = agora;
+
+    // segue o alvo com amortecimento exponencial (independe do FPS)
+    const Hantes = H;
+    H += (alvo - H) * (1 - Math.exp(-(arrastando ? CFG.seguirArrastando : CFG.seguir) * dt));
+    if (Math.abs(alvo - H) < .05) H = alvo;
+    vel = dt > 0 ? (H - Hantes) / dt : 0;
+
+    // parallax suave
+    const usaMouse = !semMovimento && temMouse && mouseFino;
+    peso += ((usaMouse ? 1 : 0) - peso) * (1 - Math.exp(-3 * dt));
+    if (usaMouse) {
+      const k = 1 - Math.exp(-4 * dt);
+      px += (Math.max(-1, Math.min(1, mx / W * 2 - 1)) - px) * k;
+      py += (Math.max(-1, Math.min(1, my / VH * 2 - 1)) - py) * k;
+    }
+    raiz.style.setProperty('--px', (px * peso).toFixed(4));
+    raiz.style.setProperty('--py', (py * peso).toFixed(4));
+    raiz.style.setProperty('--giro', (H * (W <= 480 ? -.03 : CFG.giroSelo)) + 'deg');
+
+    const rapidez = Math.min(1, Math.abs(vel) / VEL_REF), r2 = rapidez * rapidez;
+    const borrao = semMovimento ? 0 : r2 * (W <= 480 ? 1.6 : 3.2);   // motion blur
+    const encolhe = 1 - r2 * .05;
+    let centro = null, menorDist = Infinity;
+
+    itens.forEach((it, i) => {
+      const x = posX(i, H);
+      const q = x / W;                                                     // 0 = borda esquerda, 1 = direita
+      const xr = (q + .55 * .16 * Math.tanh((q - .5) / .16)) * W;         // afasta os vizinhos do centro
+      const sino = q >= 0 && q <= 1 ? Math.sin(q * Math.PI) : 0;          // 1 no centro, 0 nas bordas
+      const dist = N / W > 0 ? Math.abs(q - .5) / (N / W) : 0;            // distância em "casas"
+      const escala = (CFG.escalaMin + sino * (CFG.escalaMax - CFG.escalaMin)) * (1 - .1 * Math.min(1, dist));
+      const brilho = CFG.brilhoMin + sino * (CFG.brilhoMax - CFG.brilhoMin);
+      const blur = Math.min(W <= 480 ? 2 : CFG.desfoqueMax, dist * dist) + borrao;
+
+      const ent = easeOut(Math.min(1, Math.max(0, agora - inicio - 300 - it.atrasoEntrada) / 1150));
+      const subida = (1 - ent) * 56;
+      const balanco = Math.sin((i * N + H) / (3 * N) * Math.PI * 2) * CFG.balanco;
+      atualizarMola(it.balanco, semMovimento ? 0 : -Math.sign(vel) * rapidez * 6, 70, dt);
+      const y = ALTURAS[i % ALTURAS.length] * R + subida;
+
+      it.el.style.transform = `translate(${xr - u / 2}px, ${y}px) rotate(${balanco + it.balanco.v}deg) scale(${escala * (.9 + .1 * ent) * encolhe})`;
+      it.el.style.opacity = ent;
+      it.el.style.filter = `brightness(${brilho}) blur(${blur.toFixed(2)}px)`;
+      if (dist < menorDist) { menorDist = dist; centro = it; }
+
+      // giro do rótulo: acompanha a velocidade + volta completa no hover + meia volta na entrada
+      atualizarMola(it.giro, semMovimento ? 0 : -Math.max(-1, Math.min(1, vel / VEL_REF)) * CFG.giroRotulo, 70, dt);
+      let hover = 0;
+      if (it.giroHover >= 0) {
+        const t = (agora - it.giroHover) / 1400;
+        if (t >= 1) it.giroHover = it.sobre ? -2 : -1; else hover = easeOut(t);
+      }
+      if (it.giroHover === -2 && !it.sobre) it.giroHover = -1;
+      const giro = -hover - (1 - ent) * .5 - Math.round(it.giro.v / 360 / .0005) * .0005;
+
+      const visivel = x + u > 0 && x - u < W;
+      if (visivel && it.ultimoGiro !== giro) {
+        it.g.clearRect(0, 0, it.cv.width, it.cv.height);
+        it.g.drawImage(it.potePronto, 0, 0);
+        desenharRotulo(it.g, it.cv.width, it.cv.height, it.tex, giro, it.buf);
+        it.ultimoGiro = giro;
+      }
+    });
+
+    if (centro && nomeEl.textContent !== centro.p.nome) nomeEl.textContent = centro.p.nome;
+    requestAnimationFrame(quadro);
+  }
+
+  addEventListener('resize', medir);
+  medir();
+  requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>
