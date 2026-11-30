@@ -101,16 +101,16 @@ window.PROJETOS = [
     destaques: ["Mensalidades", "Caixa", "Reserva de quadra"] },
 
   /* ---------- EFEITOS E VITRINES ---------- */
-  { pasta: "vitrine-celular-3d", nome: "Vitrine 3D", cliente: "Efeito para lojas", categoria: "efeito", tipo: "Efeito",
+  { pasta: "vitrine-celular-3d", nome: "Vitrine 3D", cliente: "Efeito para lojas", categoria: "efeito", tipo: "Efeito", oculto: true,
     resumo: "Celular de vidro com os produtos saindo da tela e flutuando. Ótimo como topo de loja.",
     destaques: ["3D", "Produtos flutuando"] },
-  { pasta: "amostragem-produtos", nome: "Vitrine em arco", cliente: "Efeito para lojas", categoria: "efeito", tipo: "Efeito",
+  { pasta: "amostragem-produtos", nome: "Vitrine em arco", cliente: "Efeito para lojas", categoria: "efeito", tipo: "Efeito", oculto: true,
     resumo: "Carrossel de produtos que gira com a roda do mouse, com o do centro em destaque.",
     destaques: ["Carrossel", "Rolagem"] },
-  { pasta: "rolagem-zoom", nome: "Rolagem com zoom", cliente: "Efeito de topo de página", categoria: "efeito", tipo: "Efeito",
+  { pasta: "rolagem-zoom", nome: "Rolagem com zoom", cliente: "Efeito de topo de página", categoria: "efeito", tipo: "Efeito", oculto: true,
     resumo: "Um vídeo ou imagem começa pequeno e cresce até a tela cheia enquanto a página rola.",
     destaques: ["Vídeo", "Rolagem"] },
-  { pasta: "cartao-perfil", nome: "Cartão de perfil", cliente: "Link na bio", categoria: "efeito", tipo: "Efeito",
+  { pasta: "cartao-perfil", nome: "Cartão de perfil", cliente: "Link na bio", categoria: "efeito", tipo: "Efeito", oculto: true,
     resumo: "Cartão de perfil em vidro fosco com inclinação 3D, ideal para link na bio.",
     destaques: ["Vidro fosco", "Link na bio"] }
 ];
