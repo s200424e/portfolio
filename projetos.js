@@ -69,6 +69,9 @@ window.PROJETOS = [
   { pasta: "vida-fit", nome: "Vida Fit Academia", cliente: "Duas unidades · Ceilândia", categoria: "academia", tipo: "Site",
     resumo: "Duas unidades, aulas coletivas, plano Exclusive e Melhor Idade, aceita Wellhub e TotalPass.",
     destaques: ["Duas unidades", "Planos", "Wellhub e TotalPass"] },
+  { pasta: "nens-fit", nome: "Nen's Fit", cliente: "Academia · Sol Nascente", categoria: "academia", tipo: "Site",
+    resumo: "Relógio de 24h ao vivo, “diga quando você pode” com o movimento de cada horário, coletivas, projetos com preço de balcão e aula experimental sem CPF.",
+    destaques: ["Relógio ao vivo", "Mapa do movimento", "Aula experimental"] },
 
   /* ---------- BARES E RESTAURANTES ---------- */
   { pasta: "texxas-bar", nome: "Texxas Bar", cliente: "Casa de shows · Núcleo Bandeirante", categoria: "bar", tipo: "Site",

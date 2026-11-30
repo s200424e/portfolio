@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nen's Fit Academia · A maior do Sol Nascente</title>
+  <meta name="description" content="Musculação, funcional, jump, fit dance, G.A.P e forró no Sol Nascente. Segunda a sexta das 6h às 22h e sábado das 8h às 13h. Agende sua aula experimental pelo WhatsApp.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Nen's Fit Academia · A maior do Sol Nascente">
+  <meta property="og:description" content="Seu tempo começa agora. Agende sua aula experimental sem CPF, direto no WhatsApp.">
+  <meta property="og:image" content="img/fachada.jpg">
+  <link rel="icon" href="img/logo-marca.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Saira:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css?v=1">
+</head>
+<body>
+  <a class="pular" href="#rotina">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <a class="marca" href="#inicio" aria-label="Nen's Fit Academia, início">
+      <img src="img/logo-marca.png" alt="" width="34" height="29">
+      <span><small>Academia</small><b>Nen's Fit</b></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Seções">
+      <a href="#rotina">Sua rotina</a>
+      <a href="#dentro">Por dentro</a>
+      <a href="#coletivas">Coletivas</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#endereco">Endereço</a>
+    </nav>
+    <span class="pilula" data-status></span>
+    <a class="btn btn-am btn-topo" href="#primeira">Aula experimental</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <!-- ============ INÍCIO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-foto" data-foto="fachada" role="img" aria-label="Fachada da Nen's Fit Academia no Sol Nascente"></div>
+      <div class="hero-in">
+        <div class="hero-txt">
+          <p class="kicker"><i></i>A maior do Sol Nascente</p>
+          <h1 class="hero-tit"><span>Seu tempo</span><span>começa</span><span class="am">agora.</span></h1>
+          <p class="hero-sub">Musculação, funcional e aulas coletivas num prédio de três andares. Aberto de segunda a sábado, com horário que cabe na sua rotina.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-am" href="#primeira">Agendar aula experimental</a>
+            <a class="btn btn-vidro" href="#rotina">Ver o melhor horário para mim</a>
+          </div>
+          <ul class="hero-num">
+            <li><b id="numNota">4,8</b><span>no Google</span></li>
+            <li><b id="numAnos">5+</b><span>anos no bairro</span></li>
+            <li><b id="numSeg">3,6 mil</b><span>no Instagram</span></li>
+          </ul>
+        </div>
+
+        <figure class="relogio" aria-label="Relógio de 24 horas com o horário de hoje">
+          <svg viewBox="0 0 240 240" id="relogio" aria-hidden="true">
+            <circle cx="120" cy="120" r="112" class="r-aro"/>
+            <path id="rAberto" class="r-aberto" d=""/>
+            <g id="rMarcas"></g>
+            <line id="rPonteiro" x1="120" y1="120" x2="120" y2="22" class="r-pont"/>
+            <circle cx="120" cy="120" r="5" class="r-eixo"/>
+          </svg>
+          <figcaption class="r-centro">
+            <span class="r-hora" id="rHora">--:--</span>
+            <span class="r-seg" id="rSeg">:--</span>
+            <span class="r-st" data-status></span>
+            <span class="r-falta" id="rFalta"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="letreiro" aria-hidden="true"><div class="letreiro-trilho" id="letreiro"></div></div>
+
+    <!-- ============ ROTINA ============ -->
+    <section class="sec rotina" id="rotina">
+      <header class="sec-cab">
+        <p class="sec-num">01 · Sua rotina</p>
+        <h2>Diga quando você pode. <span>A gente mostra como estará a academia.</span></h2>
+        <p class="sec-sub">Marque os dias e a hora em que você consegue treinar. A página mostra se está aberto, se costuma estar cheio e o melhor horário perto do seu.</p>
+      </header>
+
+      <div class="rot">
+        <div class="rot-escolha">
+          <p class="rot-rot">Dias que você consegue</p>
+          <div class="rot-dias" id="rotDias" role="group" aria-label="Dias da semana"></div>
+          <p class="rot-rot">Por volta de que horas?</p>
+          <div class="rot-hora">
+            <output id="rotHoraTxt" for="rotHora">19:00</output>
+            <input type="range" id="rotHora" min="360" max="1290" step="30" value="1140" aria-label="Horário em que você consegue treinar">
+            <div class="rot-escala"><span>6h</span><span>12h</span><span>18h</span><span>21h30</span></div>
+          </div>
+        </div>
+
+        <div class="rot-resultado" aria-live="polite">
+          <ul id="rotLista"></ul>
+          <p class="rot-dica" id="rotDica"></p>
+          <a class="btn btn-am" href="#" data-wa data-msg="rotina">Mandar minha rotina no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="mapa-mov">
+        <div class="mapa-cab">
+          <h3>Mapa do movimento</h3>
+          <p class="legenda"><i class="l1"></i>Tranquilo <i class="l2"></i>Moderado <i class="l3"></i>Cheio <span>Estimativa a partir dos horários de pico do Google</span></p>
+        </div>
+        <div class="mapa-rolagem"><div class="mapa-grade" id="mapaGrade" role="grid" aria-label="Movimento por dia e hora"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ POR DENTRO ============ -->
+    <section class="sec dentro" id="dentro">
+      <header class="sec-cab">
+        <p class="sec-num">02 · Por dentro</p>
+        <h2>Três andares de treino. <span>Espaço para todo mundo.</span></h2>
+      </header>
+      <div class="bento">
+        <figure class="b b-musc"><div class="b-foto" data-foto="musculacao" role="img" aria-label="Salão de musculação cheio de aparelhos"></div>
+          <figcaption><b>Musculação</b><span>Leg press, hack, aparelhos de placa e muito peso livre. Professor no salão o dia todo.</span></figcaption></figure>
+        <figure class="b b-cardio"><div class="b-foto" data-foto="cardio" role="img" aria-label="Fileira de esteiras de frente para a janela"></div>
+          <figcaption><b>Cardio com vista</b><span>Fileira de esteiras e bikes de frente para a janela.</span></figcaption></figure>
+        <figure class="b b-andar"><div class="b-foto" data-foto="andar" role="img" aria-label="Andar amplo com espelhos e parede amarela"></div>
+          <figcaption><b>Andar amplo</b><span>Espaço livre com espelhos, sem fila para alongar.</span></figcaption></figure>
+        <div class="b b-fatos">
+          <p><b id="fNota">4,8</b><span>de nota no Google, com <em id="fAval">48</em> avaliações</span></p>
+          <p><b>6h–22h</b><span>de segunda a sexta</span></p>
+          <p><b>8h–13h</b><span>no sábado</span></p>
+        </div>
+        <figure class="b b-noite"><div class="b-foto" data-foto="noite" role="img" aria-label="Letreiro da Nen's Fit aceso à noite"></div>
+          <figcaption><b>Até as 22h</b><span>Saiu tarde do trabalho? Ainda dá tempo.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ COLETIVAS ============ -->
+    <section class="sec coletivas" id="coletivas">
+      <header class="sec-cab">
+        <p class="sec-num">03 · Aulas coletivas</p>
+        <h2>Treinar junto <span>rende mais.</span></h2>
+      </header>
+      <div class="col-wrap">
+        <div class="col-fotos">
+          <div class="cf cf1" data-foto="danca" role="img" aria-label="Aula de dança no salão da Nen's Fit"></div>
+          <div class="cf cf2" data-foto="coletiva" role="img" aria-label="Turma de aula coletiva"></div>
+          <div class="cf cf3" data-foto="jump" role="img" aria-label="Aula de jump"></div>
+        </div>
+        <ol class="col-lista" id="colLista"></ol>
+      </div>
+    </section>
+
+    <!-- ============ TODAS AS IDADES ============ -->
+    <section class="idades">
+      <div class="id-fotos">
+        <div class="idf idf1" data-foto="legpress" role="img" aria-label="Aluna de 80 anos no leg press"></div>
+        <div class="idf idf2" data-foto="cuidado" role="img" aria-label="Professor ajustando o aparelho para uma aluna"></div>
+      </div>
+      <div class="id-txt">
+        <p class="sec-num">04 · Para todas as idades</p>
+        <h2><span class="am">80 anos.</span> 160 kg no leg press.</h2>
+        <p>Essa é uma das nossas alunas. O professor ajusta o aparelho, a carga e o ritmo para você, tenha você 16 ou 80 anos. Ninguém fica perdido no salão.</p>
+        <a class="btn btn-linha" href="#" data-wa data-msg="idade">Quero começar com acompanhamento</a>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="sec projetos" id="projetos">
+      <header class="sec-cab">
+        <p class="sec-num">05 · Projetos</p>
+        <h2>Escolha seu projeto. <span>O preço daqui é o do balcão.</span></h2>
+        <p class="sec-sub">Na Nen's, plano se chama projeto, porque tem começo, meio e resultado.</p>
+      </header>
+      <div class="proj-ctrl">
+        <label class="amigo"><input type="checkbox" id="amigo"><span class="amigo-chave" aria-hidden="true"></span><span>Vou trazer um amigo <b id="amigoTxt"></b></span></label>
+        <p class="exemplo" id="exemplo">Valores de exemplo · confirmar com a academia</p>
+      </div>
+      <div class="proj" id="proj"></div>
+      <div class="diaria" id="diaria"></div>
+    </section>
+
+    <!-- ============ PRIMEIRA AULA ============ -->
+    <section class="sec primeira" id="primeira">
+      <div class="pri-txt">
+        <p class="sec-num">06 · Aula experimental</p>
+        <h2>Marque seu primeiro treino. <span>Sem CPF, sem cadastro.</span></h2>
+        <p>Escolha o dia e a hora. A mensagem sai pronta no WhatsApp da recepção, e você ainda pode salvar o lembrete na agenda do celular.</p>
+        <ul class="levar">
+          <li>Tênis fechado</li><li>Garrafa de água</li><li>Toalha</li><li>Roupa confortável</li>
+        </ul>
+      </div>
+      <form class="ingresso" id="ingresso" autocomplete="on">
+        <div class="ing-cab">
+          <img src="img/logo-marca.png" alt="" width="40" height="34">
+          <div><small>Aula experimental</small><b>Nen's Fit</b></div>
+          <span class="ing-hora" id="ingResumo">--</span>
+        </div>
+        <fieldset><legend>Dia</legend><div class="ing-dias" id="ingDias"></div></fieldset>
+        <fieldset><legend>Hora</legend><div class="ing-horas" id="ingHoras"></div></fieldset>
+        <p class="ing-mov" id="ingMov"></p>
+        <label class="ing-nome"><span>Seu nome</span><input type="text" id="ingNome" name="name" autocomplete="given-name" placeholder="Como podemos te chamar?" maxlength="40"></label>
+        <div class="ing-acoes">
+          <button type="submit" class="btn btn-am">Agendar pelo WhatsApp</button>
+          <button type="button" class="btn btn-linha-esc" id="ingAgenda">Salvar na agenda</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ ALUNOS ============ -->
+    <section class="sec alunos" id="alunos">
+      <header class="sec-cab cab-linha">
+        <div>
+          <p class="sec-num">07 · Quem treina</p>
+          <h2>Quem treina, <span>recomenda.</span></h2>
+        </div>
+        <a class="nota-google" id="notaGoogle" target="_blank" rel="noopener"><b>4,8</b><span class="estrelas" aria-hidden="true">★★★★★</span><small>48 avaliações no Google</small></a>
+      </header>
+      <div class="dep" id="dep"></div>
+    </section>
+
+    <!-- ============ ENDEREÇO ============ -->
+    <section class="sec endereco" id="endereco">
+      <div class="end-info">
+        <p class="sec-num">08 · Onde fica</p>
+        <h2>No coração do <span>Sol Nascente.</span></h2>
+        <address id="endTxt"></address>
+        <table class="horas" id="horas"><caption class="sr">Horário de funcionamento</caption></table>
+        <div class="end-acoes">
+          <a class="btn btn-am" id="endRota" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn-linha" href="#" data-wa>WhatsApp</a>
+          <a class="btn btn-linha" id="endFone">Ligar</a>
+        </div>
+      </div>
+      <div class="end-mapa"><iframe id="mapa" title="Mapa da Nen's Fit Academia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </section>
+
+    <!-- ============ DÚVIDAS ============ -->
+    <section class="sec duvidas" id="duvidas">
+      <header class="sec-cab"><p class="sec-num">09 · Dúvidas</p><h2>Perguntas <span>rápidas.</span></h2></header>
+      <div class="faq" id="faq"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="mote" id="mote"></p>
+    <div class="rod-linha">
+      <img src="img/logo-marca.png" alt="" width="46" height="39">
+      <p id="rodTxt"></p>
+      <a class="insta" id="insta" target="_blank" rel="noopener"></a>
+    </div>
+    <p class="rod-aviso" id="rodAviso"></p>
+  </footer>
+
+  <div class="barra" id="barra">
+    <span class="barra-st" data-status></span>
+    <a class="btn btn-am" href="#primeira">Aula experimental</a>
+    <a class="barra-wa" href="#" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+  </div>
+
+  <dialog class="demo" id="demo" aria-labelledby="demoTit">
+    <p class="demo-tag">Modo demonstração</p>
+    <h3 id="demoTit">Esta mensagem vai para o WhatsApp da Nen's Fit</h3>
+    <pre id="demoMsg"></pre>
+    <div class="demo-acoes">
+      <a class="btn btn-am" id="demoAbrir" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+      <button class="btn btn-linha-esc" id="demoFechar" type="button">Voltar</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/dados.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
