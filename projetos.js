@@ -10,9 +10,17 @@
    ============================================================ */
 
 window.PORTFOLIO = {
-  nome: "Seu Nome",                        // aparece no topo
-  chamada: "Sites e landing pages que vendem pelo WhatsApp",
-  whatsapp: "",                            // ex.: "5561999999999" (só números). Vazio = copia a escolha
+  nome: "TRIA",
+  chamada: "Sites que trazem clientes",     // título grande do topo
+  destaque: "clientes",                     // palavra da chamada que fica em verde-limão
+  subtitulo: "Sites e landing pages para arenas, academias, bares, revendas e clínicas. Feitos para o cliente achar o que procura e chamar você no WhatsApp.",
+  whatsapp: "",                            // ex.: "5561999999999" (só números). Vazio = copia a mensagem
+  // fundadores: cada um tem a sua barra acesa (1 = menor, 3 = maior)
+  fundadores: [
+    { nome: "Samuel L.", barra: 1 },
+    { nome: "Thales",    barra: 2 },
+    { nome: "Samuel",    barra: 3 }
+  ],
   categorias: [
     { id: "arena",     nome: "Arenas e esportes" },
     { id: "academia",  nome: "Academias" },
