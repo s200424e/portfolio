@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vancobs Boutique — Moda feminina em Águas Lindas</title>
+  <meta name="description" content="Vancobs Boutique: moda feminina em Águas Lindas - GO e DF. Vestidos, blusas, linho, acessórios e perfumes árabes. Entregas para todo o Brasil. Compre pelo WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5efe7">
+  <meta property="og:title" content="Vancobs Boutique">
+  <meta property="og:description" content="Vista-se com propósito, vista-se de Vancobs. Moda feminina em Águas Lindas - GO e DF.">
+  <meta property="og:image" content="img/vestido-3.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%238a7264'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-style='italic' font-size='28' fill='white' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- faixa do topo -->
+  <div class="faixa" aria-label="Avisos">
+    <div class="faixa__trilho">
+      <span>Entregas para todo o Brasil</span><i>✦</i>
+      <span>Águas Lindas - GO e DF</span><i>✦</i>
+      <span>Compre pelo WhatsApp</span><i>✦</i>
+      <span>Retire na loja sem frete</span><i>✦</i>
+      <span>Entregas para todo o Brasil</span><i>✦</i>
+      <span>Águas Lindas - GO e DF</span><i>✦</i>
+      <span>Compre pelo WhatsApp</span><i>✦</i>
+      <span>Retire na loja sem frete</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- cabeçalho -->
+  <header class="topo" id="topo">
+    <a href="#inicio" class="marca" aria-label="Vancobs Boutique, início">
+      <span class="marca__selo">VB</span>
+      <span class="marca__nome">Vancobs<small>Boutique</small></span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#loja">Loja</a>
+      <a href="#looks">Looks</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <div class="topo__acoes">
+      <span class="status" id="status"><b></b><span></span></span>
+      <button class="btn-sacola" id="abrirSacola" aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="btn-sacola__num" id="numSacola">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero__texto">
+        <p class="sobre">Moda feminina · Águas Lindas - GO e DF</p>
+        <h1>Vista-se com <em>propósito.</em><span>vista-se de Vancobs.</span></h1>
+        <p class="hero__lead">Peças escolhidas a dedo para a mulher real: o vestido da noite especial, a blusa que vai com tudo, o linho do calor e o acessório que fecha o look.</p>
+        <div class="hero__botoes">
+          <a href="#loja" class="btn btn--escuro">Ver a coleção</a>
+          <a href="#" class="btn btn--linha js-wa" data-msg="Oi, Vancobs! Vim pelo site e quero ver as novidades 💛">Chamar no WhatsApp</a>
+        </div>
+        <ul class="hero__provas">
+          <li><b id="notaGoogle">5,0</b><span>★★★★★ no Google</span></li>
+          <li><b id="seguidores">1,8 mil</b><span>no Instagram</span></li>
+          <li><b>Brasil</b><span>todo, com entrega</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__fotos" aria-hidden="true">
+        <figure class="hero__foto hero__foto--a"><img src="img/vestido-3.webp" alt=""></figure>
+        <figure class="hero__foto hero__foto--b"><img src="img/blusa-3.webp" alt=""></figure>
+        <figure class="hero__foto hero__foto--c"><img src="img/short-1.webp" alt=""></figure>
+        <button class="hero__etiqueta js-abrir" data-id="vestido-noir">
+          <small>Em destaque</small>
+          <span>Vestido Tomara que Caia Noir</span>
+          <b class="js-preco" data-id="vestido-noir"></b>
+        </button>
+        <span class="hero__assinatura">Vancobs</span>
+      </div>
+    </section>
+
+    <!-- categorias -->
+    <section class="cats" aria-label="Categorias">
+      <div class="cats__trilho" id="cats"></div>
+    </section>
+
+    <!-- LOJA -->
+    <section class="loja" id="loja">
+      <div class="secao-cab">
+        <div>
+          <p class="sobre">A coleção</p>
+          <h2>Escolha, prove pelo <em>WhatsApp</em>, receba em casa.</h2>
+        </div>
+        <div class="loja__ferramentas">
+          <label class="busca">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input type="search" id="busca" placeholder="Buscar peça" aria-label="Buscar peça">
+          </label>
+          <select id="ordem" aria-label="Ordenar">
+            <option value="destaque">Destaques</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select>
+        </div>
+      </div>
+      <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar por categoria"></div>
+      <p class="aviso-precos" id="avisoPrecos">Preços de exemplo para apresentação. O short de linho (R$ 34,99) é o valor publicado no Instagram da loja.</p>
+      <div class="grade" id="grade"></div>
+      <p class="grade__vazio" id="vazio" hidden>Nenhuma peça com esse nome. Que tal perguntar no WhatsApp? A gente procura para você.</p>
+    </section>
+
+    <!-- LOOKS -->
+    <section class="looks" id="looks">
+      <div class="secao-cab secao-cab--centro">
+        <p class="sobre">Looks prontos</p>
+        <h2>Leve o look inteiro e ganhe <em id="pctLook">10%</em>.</h2>
+      </div>
+      <div class="looks__lista" id="looksLista"></div>
+    </section>
+
+    <!-- HISTÓRIA -->
+    <section class="historia" id="historia">
+      <figure class="historia__foto">
+        <img src="img/vestido-2.webp" alt="Modelo com o vestido tomara que caia preto da Vancobs" loading="lazy">
+      </figure>
+      <div class="historia__texto">
+        <p class="sobre">Nossa história</p>
+        <h2>A Vancob’s não nasceu pronta. <em>Nasceu de um sonho.</em></h2>
+        <p>Ela surgiu num recomeço: entre desafios, inseguranças e muita fé, a fundadora decidiu não desistir de si mesma. Cada detalhe da loja foi construído com amor, coragem e propósito.</p>
+        <p>Hoje, mais que uma boutique, a Vancobs é a prova de que sonhos saem do papel quando a gente decide agir. E em julho de 2026 a loja foi reinaugurada, de cara nova, no Jardim Brasília II.</p>
+        <div class="historia__marcos">
+          <div><b>2024</b><span>primeiras peças no Instagram</span></div>
+          <div><b>25 jul 2026</b><span>reinauguração da loja</span></div>
+          <div><b>Hoje</b><span>entregas para todo o Brasil</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO COMPRAR -->
+    <section class="comprar" aria-labelledby="comprarTit">
+      <div class="secao-cab secao-cab--centro">
+        <p class="sobre">Como comprar</p>
+        <h2 id="comprarTit">Simples como mandar um <em>oi</em>.</h2>
+      </div>
+      <ol class="passos">
+        <li><span>01</span><h3>Escolha</h3><p>Coloque as peças na sacola com o tamanho. Ficou na dúvida? Pergunte antes, sem compromisso.</p></li>
+        <li><span>02</span><h3>Envie pelo WhatsApp</h3><p>A sacola vira uma mensagem pronta. A loja confirma tamanho, disponibilidade e frete.</p></li>
+        <li><span>03</span><h3>Receba ou retire</h3><p>Entrega em Águas Lindas, no DF e para todo o Brasil. Ou retire na loja e prove na hora.</p></li>
+      </ol>
+    </section>
+
+    <!-- VISITE -->
+    <section class="visite" id="visite">
+      <div class="visite__info">
+        <p class="sobre">Visite a loja</p>
+        <h2>Venha provar <em>pessoalmente.</em></h2>
+        <address>
+          <span id="endereco"></span>
+          <span id="cidade"></span>
+        </address>
+        <div class="horario">
+          <p class="horario__status" id="statusGrande"></p>
+          <ul id="horario"></ul>
+        </div>
+        <div class="visite__botoes">
+          <a class="btn btn--escuro" id="rotas" target="_blank" rel="noopener">Como chegar</a>
+          <a href="#" class="btn btn--linha js-wa" data-msg="Oi, Vancobs! Quero passar na loja. Vocês estão abertas hoje?">Avisar que vou</a>
+        </div>
+      </div>
+      <div class="visite__mapa">
+        <iframe id="mapa" title="Mapa da Vancobs Boutique" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- GRUPO VIP -->
+    <section class="vip">
+      <div class="vip__caixa">
+        <span class="vip__selo">VB</span>
+        <div>
+          <h2>Novidades antes de todo mundo.</h2>
+          <p>Entre no grupo da Vancobs no WhatsApp: peças novas, lives de queima e reposições chegam lá primeiro.</p>
+        </div>
+        <a class="btn btn--claro" id="grupoVip" target="_blank" rel="noopener">Entrar no grupo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__marca">
+      <span class="marca__selo marca__selo--grande">VB</span>
+      <p>Vancobs Boutique<br><em>Vista-se com propósito.</em></p>
+    </div>
+    <div class="rodape__col">
+      <h3>Fale com a gente</h3>
+      <a href="#" class="js-wa" data-msg="Oi, Vancobs!">WhatsApp (61) 98214-7447</a>
+      <span id="telLoja"></span>
+    </div>
+    <div class="rodape__col">
+      <h3>Siga</h3>
+      <a id="lnkInsta" target="_blank" rel="noopener">Instagram @vancobsboutique</a>
+      <a id="lnkFace" target="_blank" rel="noopener">Facebook</a>
+      <a id="lnkShopee" target="_blank" rel="noopener">Loja na Shopee</a>
+    </div>
+    <p class="rodape__fim">© <span id="ano"></span> Vancobs Boutique · Águas Lindas de Goiás · Site de demonstração</p>
+  </footer>
+
+  <!-- botão flutuante -->
+  <a href="#" class="wa-flutua js-wa" data-msg="Oi, Vancobs! Vim pelo site 💛" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.3Z"/></svg>
+  </a>
+
+  <!-- ficha do produto -->
+  <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaNome" hidden>
+    <div class="ficha__fundo" data-fechar></div>
+    <div class="ficha__caixa">
+      <button class="fechar" data-fechar aria-label="Fechar">×</button>
+      <div class="ficha__galeria">
+        <div class="ficha__principal" id="fichaFoto"></div>
+        <div class="ficha__miniaturas" id="fichaMinis"></div>
+      </div>
+      <div class="ficha__info">
+        <p class="sobre" id="fichaCat"></p>
+        <h2 id="fichaNome"></h2>
+        <p class="ficha__preco" id="fichaPreco"></p>
+        <p class="ficha__desc" id="fichaDesc"></p>
+        <p class="ficha__rotulo">Tamanho <button class="link-guia" id="abrirGuia" type="button">qual é o meu?</button></p>
+        <div class="tamanhos" id="fichaTam"></div>
+        <div class="guia" id="guia" hidden>
+          <table>
+            <thead><tr><th></th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead>
+            <tbody>
+              <tr><th>Busto</th><td>84–88</td><td>89–94</td><td>95–100</td><td>101–108</td></tr>
+              <tr><th>Cintura</th><td>66–70</td><td>71–76</td><td>77–82</td><td>83–90</td></tr>
+              <tr><th>Quadril</th><td>92–96</td><td>97–102</td><td>103–108</td><td>109–116</td></tr>
+            </tbody>
+          </table>
+          <small>Medidas em cm, de referência. Na dúvida, a loja ajuda pelo WhatsApp.</small>
+        </div>
+        <div class="ficha__qtd">
+          <span class="ficha__rotulo">Quantidade</span>
+          <div class="qtd"><button type="button" id="menos" aria-label="Menos">−</button><output id="qtd">1</output><button type="button" id="mais" aria-label="Mais">+</button></div>
+        </div>
+        <button class="btn btn--escuro btn--largo" id="adicionar">Adicionar à sacola</button>
+        <button class="btn btn--linha btn--largo" id="pedirSo">Pedir só esta pelo WhatsApp</button>
+        <p class="ficha__nota">Entregas para todo o Brasil · Retirada grátis na loja</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- sacola -->
+  <aside class="sacola" id="sacola" aria-label="Sacola" hidden>
+    <div class="sacola__fundo" data-fechar-sacola></div>
+    <div class="sacola__painel">
+      <header class="sacola__cab">
+        <h2>Sua sacola</h2>
+        <button class="fechar" data-fechar-sacola aria-label="Fechar sacola">×</button>
+      </header>
+      <div class="sacola__rolagem">
+        <div class="sacola__itens" id="sacolaItens"></div>
+        <div class="sacola__vazia" id="sacolaVazia">
+          <p>Sua sacola está vazia.</p>
+          <a href="#loja" class="btn btn--escuro" data-fechar-sacola>Ver a coleção</a>
+        </div>
+        <form class="sacola__form" id="sacolaForm">
+          <fieldset class="entrega">
+            <legend>Como prefere receber?</legend>
+            <label><input type="radio" name="entrega" value="Retirar na loja" checked><span>Retirar na loja<small>grátis · Jardim Brasília II</small></span></label>
+            <label><input type="radio" name="entrega" value="Entrega em Águas Lindas / DF"><span>Entrega em Águas Lindas / DF<small>a loja confirma a taxa</small></span></label>
+            <label><input type="radio" name="entrega" value="Envio para outra cidade"><span>Envio para outra cidade<small>frete calculado pelo CEP</small></span></label>
+          </fieldset>
+          <div class="campos">
+            <input type="text" id="nomeCliente" placeholder="Seu nome" autocomplete="name">
+            <input type="text" id="cepCliente" placeholder="CEP (se for envio)" inputmode="numeric" autocomplete="postal-code" hidden>
+          </div>
+        </form>
+      </div>
+      <div class="sacola__barra" id="sacolaBarra">
+        <div class="totais">
+          <p><span>Subtotal</span><b id="subtotal"></b></p>
+          <p class="totais__desc" id="linhaLook" hidden><span>Desconto do look</span><b id="descLook"></b></p>
+          <p class="totais__pix"><span>No Pix</span><b id="totalPix"></b></p>
+          <p class="totais__parc" id="parcelas"></p>
+        </div>
+        <button class="btn btn--escuro btn--largo btn--wa" type="submit" form="sacolaForm">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Z"/></svg>
+          Finalizar pelo WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- prévia da mensagem (modo apresentação) -->
+  <div class="previa" id="previa" role="dialog" aria-modal="true" aria-labelledby="previaTit" hidden>
+    <div class="previa__fundo" data-fechar-previa></div>
+    <div class="previa__caixa">
+      <p class="sobre" id="previaTit">Mensagem que vai para o WhatsApp da loja</p>
+      <div class="previa__balao" id="previaTexto"></div>
+      <div class="previa__botoes">
+        <button class="btn btn--linha" data-fechar-previa>Voltar</button>
+        <a class="btn btn--escuro" id="previaEnviar" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

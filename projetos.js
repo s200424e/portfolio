@@ -13,7 +13,7 @@ window.PORTFOLIO = {
   nome: "TRIA",
   chamada: "Sites que trazem clientes",     // título grande do topo
   destaque: "clientes",                     // palavra da chamada que fica em verde-limão
-  subtitulo: "Sites e landing pages para arenas, academias, bares, revendas e clínicas. Feitos para o cliente achar o que procura e chamar você no WhatsApp.",
+  subtitulo: "Sites e landing pages para arenas, academias, bares, lojas, revendas e clínicas. Feitos para o cliente achar o que procura e chamar você no WhatsApp.",
   whatsapp: "",                            // ex.: "5561999999999" (só números). Vazio = copia a mensagem
   // fundadores: cada um tem a sua barra acesa (1 = menor, 3 = maior)
   fundadores: [
@@ -25,6 +25,7 @@ window.PORTFOLIO = {
     { id: "arena",     nome: "Arenas e esportes" },
     { id: "academia",  nome: "Academias" },
     { id: "bar",       nome: "Bares e restaurantes" },
+    { id: "loja",      nome: "Lojas e moda" },
     { id: "carros",    nome: "Revendas de carros" },
     { id: "saude",     nome: "Saúde" },
     { id: "sistema",   nome: "Sistemas" },
@@ -86,6 +87,11 @@ window.PROJETOS = [
   { pasta: "deusinha-lanches", nome: "D'Burguer", cliente: "Lanchonete · Sol Nascente", categoria: "bar", tipo: "Site",
     resumo: "O cliente monta o pedido na página e manda pronto no WhatsApp. Delivery e salão.",
     destaques: ["Monte seu pedido", "Delivery", "Instala no celular"] },
+
+  /* ---------- LOJAS E MODA ---------- */
+  { pasta: "vancobs-boutique", nome: "Vancobs Boutique", cliente: "Moda feminina · Águas Lindas", categoria: "loja", tipo: "Site",
+    resumo: "Loja com cara de grife: vitrine com busca e filtros, ficha de cada peça com tamanhos, looks completos com desconto e sacola que vira pedido no WhatsApp.",
+    destaques: ["Vitrine e sacola", "Looks prontos", "Pedido no WhatsApp"] },
 
   /* ---------- REVENDAS DE CARROS ---------- */
   { pasta: "braziliancar-site", nome: "Brazilian Car", cliente: "Seminovos · Cidade do Automóvel", categoria: "carros", tipo: "Site",
